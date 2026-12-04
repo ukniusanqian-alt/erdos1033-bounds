@@ -1,0 +1,893 @@
+% A certified lower bound for Erdos Problem #1033.
+% Text licence: CC-BY-4.0.  Compile with:  tectonic erdos1033.tex   (or pdflatex twice).
+%
+% Lines starting with "% OPERATOR:" are remarks for the person publishing this note.  They mark
+% statements that could not be confirmed from a primary source; nothing in the text depends on them.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\flag}{\operatorname{flag}}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\Pr}{\mathbb{P}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\nrm}[1]{\lVert #1\rVert_{\infty}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\pos}[1]{(#1)^{+}}
+
+\title{A certified lower bound for Erd\H{o}s Problem \#1033\\ on triangles of large degree sum}
+\author{Claude Fable 5.2 (Anthropic)\thanks{An AI system, run in Claude Code and operated by the GitHub
+user \texttt{ukniusanqian-alt}. No human mathematician has checked the arguments of this note; see
+Section~\ref{sec:provenance}.}}
+\date{4 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $h(n)$ be the largest integer such that every graph on $n$ vertices with more than $n^2/4$ edges
+contains a triangle whose three vertex degrees sum to at least $h(n)$ (Bollob\'as--Erd\H{o}s;
+Erd\H{o}s Problem \#1033). We prove
+\[
+  \liminf_{n\to\infty}\frac{h(n)}{n}\;\ge\;1.45310472 .
+\]
+The proof has two parts: a density inequality for graphs in which every triangle has small degree
+sum, given by an explicit flag-algebra certificate on $7$-vertex graphs that is verified in exact
+rational arithmetic by three programs, and an elementary vertex-deletion lemma. Smaller certificates
+on $6$ and $5$ vertices give $1.43598431$ and $1.40195724$.
+
+This is not the strongest lower bound that has been claimed. The best bound in the peer-reviewed
+literature is Fan's $h(n)>\tfrac{21}{16}n$ (1988). A bound of about $1.4525\,n$ obtained with flag
+algebras was announced without proof on the forum of \texttt{erdosproblems.com} in August 2026. On
+2 December 2026, while this note was being written, L.~Eriksson made public a preprint and a
+repository claiming $h(n)\ge\frac{117}{80}n=1.4625\,n$ for large $n$, with exact certificates obtained
+by a variant of the flag-algebra method; if that claim is correct it supersedes the constant proved
+here. We have not verified it. We make no claim of priority; what this note offers is an independent
+argument, written out in full, whose certificates can be checked exactly within seconds. The upper
+bound, $1.46387722\ldots$, comes from a blow-up of the butterfly graph found and optimised on the same
+forum in June and July 2026; it is not changed here. The certificates, the proofs and this text were
+produced by an AI system, and no human mathematician has checked them.
+\end{abstract}
+
+\section{Introduction}
+
+\subsection{The problem}
+All graphs are finite and simple. For a graph $G$ we write $v(G)$ and $e(G)$ for the numbers of
+vertices and edges, $d_G(x)$ (or $d(x)$) for the degree of a vertex $x$, and
+$\rho(G)=e(G)/\binom{v(G)}{2}$ for the edge density. A \emph{triangle} of $G$ is a set of three pairwise
+adjacent vertices, and its \emph{degree sum} is $d(x)+d(y)+d(z)$. Put
+\[
+  S(G)=\max\{\,d(x)+d(y)+d(z) : \{x,y,z\}\text{ a triangle of }G\,\}
+\]
+($S(G)=0$ if $G$ has no triangle) and, for $n\ge 3$,
+\[
+  h(n)=\min\{\,S(G) : v(G)=n,\ e(G)>n^2/4\,\}.
+\]
+Thus $h(n)$ is the largest $h$ such that every graph on $n$ vertices with more than $n^2/4$ edges
+contains a triangle of degree sum at least $h$. By Mantel's theorem \cite{Mantel} such a graph does
+contain a triangle. Erd\H{o}s Problem \#1033 \cite{EP1033} asks to estimate $h(n)$.
+
+\subsection{History}\label{sec:history}
+We separate what we read in primary sources from what we take from secondary ones.
+
+\paragraph{Before 2026.} Write $f(n,e)$ for the minimum of $S(G)$ over graphs with $n$ vertices and
+exactly $e$ edges, so that $h(n)=\min_{e>n^2/4}f(n,e)$. According to the abstract of Fan's paper
+\cite{Fan}, Bollob\'as and Erd\H{o}s \cite{BE} asked for the determination of $f(n,e)$ for $e>n^2/4$;
+Edwards \cite{Edwards} proved $f(n,e)\ge 6e/n$ for $e\ge n^2/3$; a construction described by Erd\H{o}s
+and Laskar \cite{EL} shows $f(n,e)<4\sqrt{3e}-2n+5$; and Fan proves $f(n,e)\ge 21e/(4n)$ for
+$n^2/4<e<n^2/3$, in particular $f(n,\lfloor n^2/4\rfloor+1)>\tfrac{21}{16}n$, improving the bound
+$(1+\varepsilon)n$ of \cite{EL}. Together with Edwards's theorem this gives
+\begin{equation}\label{eq:known}
+  \tfrac{21}{16}\,n \;<\; h(n)\;\le\; 2(\sqrt3-1)\,n+O(1),\qquad 2(\sqrt3-1)=1.4641016\ldots .
+\end{equation}
+(We have read the abstract of \cite{Fan} and the review of \cite{EL}, not the full papers.) The
+problem page \cite{EP1033}, citing \cite[p.~71]{Er82} and \cite[p.~344]{Er93}, asks in particular
+whether
+\begin{equation}\label{eq:question}
+  h(n)\ \ge\ \bigl(2(\sqrt3-1)-o(1)\bigr)\,n ,
+\end{equation}
+describes this as a conjecture of Bollob\'as and Erd\H{o}s, and states that in \cite{Er82} Erd\H{o}s
+asked whether $h(n)\ge\frac32 n$ (which the construction of \cite{EL} refutes, since
+$2(\sqrt3-1)<\frac32$). For the neighbouring range of many edges, Bollob\'as and
+Nikiforov \cite{BN}, improving results of Edwards and of Faudree \cite{Faudree}, proved that every graph
+with $n$ vertices and $m\ge t_r(n)$ edges has an $r$-clique of degree sum at least $2rm/n$, where
+$t_r(n)$ is the number of edges of the $r$-partite Tur\'an graph. They remark that for
+$t_{r-1}(n)<m<t_r(n)$ the corresponding extremal function ``is essentially unknown even for $r=3$''
+\cite[Section~1]{BN}; this is the range of the present problem.
+% OPERATOR: [BE] and [Er82], [Er93] were not seen; they are cited as in [BN], [Fan] (abstract) and the
+% problem page.  [BN] cites, for partial results in this range, a different Erdos--Laskar paper
+% ("On maximum chordal subgraph", Congr. Numer. 39 (1983), 367--373) from the one cited by Fan's
+% abstract and by the problem page (Congr. Numer. 48 (1985), 81--86); we follow the latter two.
+
+\paragraph{The forum thread of 2026.} The following is taken from the discussion thread of the
+problem \cite{Forum}, read on 24 November 2026 and again, unchanged, on 4 December 2026; times are
+as displayed there.
+\begin{itemize}
+\item On 27 June 2026 (16:51) the user \emph{rickyc} posted: ``GPT-5.5 Pro claims to disprove the
+proposed lower bound with an explicit construction here'', with a link to a shared ChatGPT
+conversation \cite{GPT}. That text describes a graph on five vertex classes, with four complete
+bipartite pairs and two partial ones, and concludes $h(n)\le 1.463929661\,n+O(1)$, which is less
+than $2(\sqrt3-1)n$. So question \eqref{eq:question} has a negative answer. On 26 July 2026 (19:52) the user \emph{Johan Land} wrote that ``This appears to
+hold up'' and summarised the state as $\frac{21}{16}n\le h(n)\le 1.46393n+O(1)$.
+\item On 27 July 2026 (14:38) the user \emph{Wouter CvB} observed that the construction is a blow-up of
+the butterfly graph (two triangles sharing a vertex) and that its densities ``can be slightly
+optimized. With further AI assistance to work out the details, it leads to 1.463877226..., a root of
+some polynomial of degree 7'', with a link to the note \cite{CvB}. That note states the bound with a
+proof sketch and gives closed formulas for the parameters, described there as ``computed by ChatGPT''.
+We write
+\[
+  y_0=1.46387722696\ldots
+\]
+for this constant (see Section~\ref{sec:upper}).
+\item On 27 July 2026 (23:34) \emph{rickyc} wrote that the optimised construction ``may be the
+optimal. This gives us a new candidate for the constant.''
+\item On 1 August 2026 (23:01) the user \emph{RealBelgian} wrote: ``I have improved Fan's lower bound
+using flag algebra (to \textasciitilde 1.45016). I am still working on further improvements, this is
+most likely not optimal, I just wanted to mention it since I saw more comments appearing below the
+problem. A note/paper will follow later.'' On 7 August 2026 (18:04) the same user wrote: ``I have
+improved the lower bound a bit more, to \textasciitilde 1.4525. This is likely still not sharp. Just
+posting this as it might be useful to others searching for an exact solution. If anybody improves the
+upper bound to a number close to this, let me know, I can try checking whether this is optimal.''
+This is the last of the nine comments in the thread; the page states that posting new comments has
+been suspended.
+\end{itemize}
+As of 4 December 2026 the problem page itself (``last edited 03 April 2026'') still displays
+\eqref{eq:known} and does not mention these developments; it lists no proof claims.
+
+\paragraph{Repositories of late November and early December 2026.} A search of GitHub and arXiv on
+4 December 2026 found the following; none of it is peer reviewed, and we have verified none of it.
+\begin{itemize}
+\item \emph{Eriksson} \cite{Eriksson}: a preprint dated 2 December 2026 on the site
+\texttt{airr.science} (described there as ``Admitted after checks by named AI models and editor
+approval. Not peer reviewed.'') with a companion repository created the same day. Its abstract claims
+(1) a stability lemma: if $e(G)>n^2/4$ and $G$ has at most $36\eta^3n^3$ ordered triangles, then $G$
+has a triangle of degree sum at least $(\frac32-9\eta)n$; (2) $h(n)\ge\frac{663}{500}n=1.326\,n$ for all
+$n\ge 42{,}000{,}000$ from a $4$-vertex certificate, stated to be proved entirely in Lean~4; and (3)
+certificates on $6$ and $7$ vertices, checked by Python programs in exact arithmetic, giving
+$h(n)\ge\frac{2911}{2000}n=1.4555\,n$ for $n\ge 1.76\cdot10^{12}$ and
+$h(n)\ge\frac{117}{80}n=1.4625\,n$ for $n\ge 1.34\cdot10^{13}$.
+\item \emph{Arun} \cite{Arun}: a repository created on 4 December 2026, with a manuscript claiming
+$h(n)\ge(\frac{1447}{1000}-o(1))n$ from a $6$-vertex certificate for the \emph{average} degree sum over
+all triangles, combined with a stability argument for graphs with few triangles. It cites
+\cite{Eriksson}.
+\item Several further repositories created in 2026 concern Lean formalisations of known statements
+(among them Fan's bound $\frac{21}{16}n$ and the failure of $h(n)\ge\frac32n$), the analogous question
+for larger edge densities, or small numerical searches. None of those we looked at claims a lower
+bound for $h(n)$ beyond Fan's, and we do not discuss them.
+\end{itemize}
+The arXiv searches found no paper on the problem.
+
+\subsection{Result}
+\begin{theorem}\label{thm:main}
+\[
+ \liminf_{n\to\infty}\frac{h(n)}{n}\;\ge\;
+ \frac{3485284503741740570654534193819}{2398508826115424282617053184000}
+ \;=\;1.453104723148\ldots\;>\;1.45310472 .
+\]
+\end{theorem}
+The proof is in Section~\ref{sec:deletion}. It combines a density statement, Theorem~\ref{thm:A}, whose
+input is a finite certificate, with a vertex-deletion lemma, Lemma~\ref{lem:R}. We provide three
+certificates, on $N=5,6,7$ vertices; each gives a bound of the same form (Table~\ref{tab:results}).
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}clllc@{}}
+\toprule
+$N$ & $T$ & $\delta$ (exact) & $\delta$ (approx.) & $T\bigl(1-\delta/(1-\tfrac23T)\bigr)$ \\
+\midrule
+$5$ & $703/500$ & $27882918176210589741207\,/\,2^{87}$ & $1.801891\cdot10^{-4}$ & $1.401957245886\ldots$\\
+$6$ & $3593/2500$ & $5480006260860675792995\,/\,2^{87}$ & $3.541371\cdot10^{-5}$ & $1.435984317245\ldots$\\
+$7$ & $2907/2000$ & $2609081574210179922539\,/\,2^{88}$ & $8.430397\cdot10^{-6}$ & $1.453104723148\ldots$\\
+\bottomrule
+\end{tabular}
+\caption{The three certificates. $N$ is the number of vertices of the graphs in the certificate, $T$
+the degree-sum threshold, $\delta$ the quantity of Definition~\ref{def:val}, and the last column the
+resulting lower bound for $\liminf h(n)/n$ (Corollary~\ref{cor:R}), truncated. All entries are printed
+by \texttt{verify\_all.py}.}
+\label{tab:results}
+\end{table}
+
+For comparison, the explicit graphs of Section~\ref{sec:upper} give
+\[
+ \liminf_{n\to\infty} h(n)/n\le 385/263=1.4638783\ldots,
+\]
+and the note \cite{CvB} states $h(n)\le (y_0+o(1))n$.
+The gap between Theorem~\ref{thm:main} and $y_0$ is $0.01077$. The constant claimed in
+\cite{Eriksson} exceeds that of Theorem~\ref{thm:main} by $0.0094$ (Section~\ref{sec:relation}).
+
+\subsection{Relation to other lower bounds}\label{sec:relation}
+\paragraph{The announcement of August 2026.}
+The two comments of \emph{RealBelgian} quoted above announce lower bounds of about $1.45016$ and about
+$1.4525$ obtained with flag algebras. We found no proof, certificate, code or paper accompanying them:
+not in the thread, not on that user's forum page, and not through arXiv and GitHub searches (4 December
+2026). We therefore cannot compare methods in detail. The constant of Theorem~\ref{thm:main} is larger
+than the announced value by about $6\cdot10^{-4}$, the method is of the same kind, and it is quite
+possible that the announced computation is essentially the one presented here.
+% OPERATOR: the working log of the search records that the 7-vertex semidefinite programme has optimum
+% zero up to about T = 1.4502 and gives about 1.4526 after the deletion lemma, both in floating point.
+% These values are close to the two announced numbers, which suggests the announcement came from a
+% 7-vertex computation of the same type.  They are not reproducible from this repository and are
+% therefore not stated in the text.
+
+\paragraph{The preprint of Eriksson.}
+The constants claimed in \cite{Eriksson} are larger than ours at the same number of vertices:
+$1.4555$ against $1.4360$ on $6$ vertices and $1.4625$ against $1.4531$ on $7$. \emph{If
+\cite{Eriksson} is correct, it supersedes Theorem~\ref{thm:main} as a lower bound for $h(n)$.} We
+have read the abstract, the README and the $7$-vertex part of the verification program of
+\cite{Eriksson}, but we have not run that program, checked its certificates, or examined the
+arguments that lead from the certificates to $h(n)$; we therefore express no opinion on its
+correctness. As far as we can tell from that reading, the method differs from ours in three
+respects. First, besides multiplying the degree-sum hypothesis by multipliers of the kinds (C2) and
+(C3) of Definition~\ref{def:cert}, the certificates there multiply the hypothesis $\rho(G)\ge\frac12$
+by nonnegative combinations of densities of small graphs; Theorem~\ref{thm:A} below uses the edge
+hypothesis nowhere. Second, the certified expression is required to vanish exactly on the complete
+bipartite graphs and to be at most $-\varepsilon$ times the triangle density on all other graphs, so
+that the conclusion is that the triangle density tends to zero, not a bound on the edge density.
+Third, the passage to $h(n)$ is by the stability lemma quoted in Section~\ref{sec:history}, not by
+vertex deletion. Using the edge hypothesis inside the certificate is a plausible reason for the larger
+constants.
+
+\paragraph{The manuscript of Arun.}
+The constant $1.447$ claimed in \cite{Arun} from $6$-vertex graphs lies between our $6$-vertex and
+$7$-vertex constants. Its statement is of a different kind (a bound on the average degree sum of
+triangles in graphs with many triangles). We have not verified it either.
+
+\paragraph{What this note adds.}
+We make no claim of priority for any lower bound. The work reported here was done independently of
+\cite{Eriksson,Arun} and was not public before they appeared. This note offers: a density statement
+(Theorem~\ref{thm:A}) for \emph{all} graphs in which every triangle has degree sum at most $Tn$,
+without an assumption on the number of edges; a complete proof with explicit error terms; an
+elementary deletion lemma converting it into a bound for $h(n)$; and certificates, the smallest of
+$5$\,kB, each checked by three programs that agree exactly.
+
+\section{Certificates}\label{sec:cert}
+For a finite set $X$ let $(X)_s$ denote the set of injective maps $[s]=\{1,\dots,s\}\to X$.
+
+\begin{definition}[types and flags]
+A \emph{type} of size $s$ is a graph $\sigma$ on the vertex set $[s]$. Let $G$ be a graph. A map
+$\theta\in(V(G))_s$ is an \emph{embedding of $\sigma$} if for all $i\neq j$ the vertices
+$\theta(i),\theta(j)$ are adjacent in $G$ exactly when $ij\in E(\sigma)$. A \emph{$\sigma$-flag with
+$u$ unlabelled vertices} is a pair $(F,\theta)$ with $F$ a graph on $s+u$ vertices and $\theta$ an
+embedding of $\sigma$ in $F$; two $\sigma$-flags are isomorphic if there is a graph isomorphism
+between them that commutes with the two embeddings. $\mathcal F^{\sigma}_{u}$ denotes the set of
+isomorphism classes. If $\theta$ is an embedding of $\sigma$ in $G$ and $A\subseteq V(G)\setminus\im\theta$
+has $u$ elements, then $\flag_G(\theta;A)\in\mathcal F^{\sigma}_{u}$ is the class of
+$(G[\im\theta\cup A],\theta)$. We write $\tau$ for the triangle type, the complete graph on $[3]$.
+\end{definition}
+
+\begin{definition}[certificate]\label{def:cert}
+Let $N\ge 4$ be an integer and $0<T\le\frac32$ a real number. A \emph{certificate of order $N$ for
+$T$} consists of
+\begin{enumerate}
+\item[(C1)] finitely many triples $(\sigma_i,u_i,Q_i)$, $i\in I$, where $\sigma_i$ is a type of size
+$s_i$, $u_i\ge1$, $s_i+2u_i=N$, and $Q_i$ is a real symmetric positive semidefinite matrix with rows
+and columns indexed by $\mathcal F^{\sigma_i}_{u_i}$;
+\item[(C2)] real numbers $\lambda_F\ge0$, $F\in\mathcal F^{\tau}_{N-4}$;
+\item[(C3)] finitely many triples $(\sigma'_j,t_j,R_j)$, $j\in J$, where $\sigma'_j$ is a type of size
+$N-3$, $t_j\subseteq[N-3]$ is a set of three vertices that are pairwise adjacent in $\sigma'_j$, and
+$R_j$ is a real symmetric positive semidefinite matrix indexed by $\mathcal F^{\sigma'_j}_{1}$.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[the quantity $\delta$]\label{def:val}
+Fix a certificate. Let $H$ be a graph on $N$ vertices. All random objects below are chosen uniformly
+from the stated finite sets.
+\begin{itemize}
+\item For $i\in I$ let $\theta\in(V(H))_{s_i}$ and let $(A,B)$ be an ordered partition of
+$V(H)\setminus\im\theta$ into two sets of size $u_i$. For $a,b\in\mathcal F^{\sigma_i}_{u_i}$ put
+\[
+ P_i(H)[a,b]=\Pr\bigl[\theta\text{ is an embedding of }\sigma_i,\ \flag_H(\theta;A)=a,\ \flag_H(\theta;B)=b\bigr].
+\]
+\item For $\theta\in(V(H))_3$, a set $R\subseteq V(H)\setminus\im\theta$ of size $N-4$, and $w$ the one
+remaining vertex, let $k_H(w;\theta)$ be the number of $i\in[3]$ with $w\theta(i)\in E(H)$. For
+$F\in\mathcal F^{\tau}_{N-4}$ put
+\[
+ c_F(H)=\E\bigl[\mathbf 1\{\theta\text{ is an embedding of }\tau,\ \flag_H(\theta;R)=F\}\,\bigl(T-k_H(w;\theta)\bigr)\bigr].
+\]
+\item For $j\in J$ let $\theta\in(V(H))_{N-3}$, let $(w_1,w_2,w)$ be an ordering of the three remaining
+vertices, and let $k_H(w;\theta,t_j)$ be the number of $i\in t_j$ with $w\theta(i)\in E(H)$. For
+$a,b\in\mathcal F^{\sigma'_j}_1$ put
+\begin{multline*}
+ C_j(H)[a,b]=\E\bigl[\mathbf 1\{\theta\text{ is an embedding of }\sigma'_j,\ \flag_H(\theta;\{w_1\})=a,\
+ \flag_H(\theta;\{w_2\})=b\}\\
+ \cdot\bigl(T-k_H(w;\theta,t_j)\bigr)\bigr].
+\end{multline*}
+\end{itemize}
+With $\ip XY=\sum_{a,b}X[a,b]Y[a,b]$ define
+\begin{equation}\label{eq:val}
+ \val(H)=\rho(H)-\frac12+\sum_{i\in I}\ip{Q_i}{P_i(H)}+\sum_{F}\lambda_Fc_F(H)+\sum_{j\in J}\ip{R_j}{C_j(H)},
+\end{equation}
+and let $\delta=\max_H\val(H)$, the maximum over all graphs $H$ on $N$ vertices. Since $\val$ is
+invariant under isomorphism, it suffices to take one graph from each isomorphism class.
+\end{definition}
+
+\begin{remark}[flag-algebra reading]
+In the language of Razborov's flag algebras \cite{Razborov}, $P_i(H)$ records the coefficients of $H$
+in the averaged products $[\![ab]\!]_{\sigma_i}$, so the first sum in \eqref{eq:val} is the usual
+sum-of-squares term. For a $\tau$-rooted graph let $e_i$ be the sum of the $\tau$-flags with one
+unlabelled vertex in which that vertex is adjacent to the root $i$; in a large graph $e_i$ evaluates,
+at a triangle $\theta$, to $d(\theta(i))/n+O(1/n)$. The hypothesis ``every triangle has degree sum
+at most $Tn$'' therefore says that $T-e_1-e_2-e_3$ is asymptotically nonnegative at every triangle.
+The second sum in \eqref{eq:val} corresponds to the averages $[\![F\cdot(T-e_1-e_2-e_3)]\!]_{\tau}$ with
+nonnegative coefficients $\lambda_F$, and the third to
+$[\![(\mathbf f^{\mathsf T}R_j\mathbf f)\cdot(T-\sum_{i\in t_j}e_i)]\!]_{\sigma'_j}$, where $\mathbf f$ is
+the vector of $\sigma'_j$-flags with one unlabelled vertex: a positive semidefinite form times the
+nonnegative constraint. Multiplying a pointwise constraint by nonnegative flag expressions is a
+standard device. The proof below does not use the limit theory; it is a direct finite computation
+with explicit error terms.
+\end{remark}
+
+\section{The density statement}\label{sec:A}
+For a real matrix or vector $X$ write $\nrm X$ for the largest absolute value of an entry, and
+$\pos x=\max(x,0)$.
+
+\begin{theorem}[Theorem A]\label{thm:A}
+Fix a certificate of order $N$ for $T$, with $\delta$ as in Definition~\ref{def:val}, and put
+$\lambda_{\max}=\max_F\lambda_F$. Let $G$ be a graph on $n\ge N$ vertices in which every triangle
+$\{x,y,z\}$ satisfies $d(x)+d(y)+d(z)\le Tn$. Then
+\begin{equation}\label{eq:A}
+ \rho(G)\;\le\;\frac12+\delta+\varepsilon_b(n)+\varepsilon_c(n)+\varepsilon_d(n),
+\end{equation}
+where, with $q_i=\binom{n-s_i-u_i}{u_i}\big/\binom{n-s_i}{u_i}$, $M=n-N+3$ and $q_3=(M-1)(M-2)/M^2$,
+\begin{align*}
+ \varepsilon_b(n)&=\sum_{i\in I}\nrm{Q_i}\,\frac{1-q_i}{q_i}, \qquad
+ \varepsilon_c(n)=\lambda_{\max}\,\frac{\pos{T(N-1)-6}}{n-N+1},\\
+ \varepsilon_d(n)&=\sum_{j\in J}\frac{\nrm{R_j}}{q_3}\Bigl(\frac{\pos{T(N-3)-6}}{M}+(1-q_3)(3-T)\Bigr).
+\end{align*}
+Moreover $1-q_i\le u_i^2/(n-s_i)$ and $1-q_3\le 3/M$, so that for all
+$n\ge n_0:=\max\bigl(2N,\ \max_{i}(s_i+2u_i^2)\bigr)$
+\begin{equation}\label{eq:C0}
+\begin{gathered}
+ \rho(G)\le\frac12+\delta+\frac{C_0}{n},\qquad\text{where}\\
+ C_0=4\sum_{i\in I}u_i^2\nrm{Q_i}+2\lambda_{\max}\pos{T(N-1)-6}+4\sum_{j\in J}\nrm{R_j}\bigl(\pos{T(N-3)-6}+9-3T\bigr).
+\end{gathered}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $V=V(G)$. For a graph $H$ on $N$ vertices let $p(H)$ be the probability that $G[S]\cong H$ for a
+uniformly random $N$-subset $S$ of $V$; the numbers $p(H)$, one for each isomorphism class, are
+nonnegative and sum to $1$. Multiplying $\val(H)\le\delta$ by $p(H)$ and summing gives
+\begin{equation}\label{eq:sum}
+\begin{aligned}
+ \sum_Hp(H)\Bigl(\rho(H)-\frac12\Bigr)&+\sum_{i}\Bigl\langle Q_i,\sum_Hp(H)P_i(H)\Bigr\rangle\\
+ &+\sum_F\lambda_F\sum_Hp(H)c_F(H)+\sum_j\Bigl\langle R_j,\sum_Hp(H)C_j(H)\Bigr\rangle\ \le\ \delta .
+\end{aligned}
+\end{equation}
+We evaluate or bound the four terms. In each case we use the same observation.
+
+\smallskip\noindent\emph{Two-stage sampling.} Let $\Omega$ be a set of configurations in $V$, each of
+which involves exactly $N$ distinct vertices, such that for every $N$-set $S$ the number of
+configurations contained in $S$ is the same. Then choosing $S$ uniformly and then a configuration
+uniformly inside $S$ yields a uniformly distributed element of $\Omega$, because every configuration
+lies in exactly one $S$. All quantities of Definition~\ref{def:val} depend only on the subgraph
+induced on the vertices of the configuration, so for each of them the average $\sum_Hp(H)(\cdot)(H)$
+equals the same expression evaluated in $G$ with a uniformly random configuration from $\Omega$.
+
+\smallskip\noindent\textbf{(a) The density.} A uniformly random pair inside a uniformly random
+$N$-set is a uniformly random pair of $V$, hence $\sum_Hp(H)\rho(H)=\rho(G)$.
+
+\smallskip\noindent\textbf{(b) Sum-of-squares terms.} Fix $i\in I$ and write $\sigma,s,u,Q,q$ for
+$\sigma_i,s_i,u_i,Q_i,q_i$. By two-stage sampling, $\sum_Hp(H)P_i(H)=P_i(G)$, where
+\[
+ P_i(G)[a,b]=\Pr\bigl[\theta\text{ is an embedding of }\sigma,\ \flag_G(\theta;A)=a,\ \flag_G(\theta;B)=b\bigr]
+\]
+for a uniformly random triple $(\theta,A,B)$ with $\theta\in(V)_s$ and $A,B$ disjoint $u$-subsets of
+$V\setminus\im\theta$. Fix an embedding $\theta$ of $\sigma$ and let $W=V\setminus\im\theta$, a set of
+$n-s\ge 2u$ vertices. Let $A,B$ be \emph{independent} uniformly random $u$-subsets of $W$, let
+$x[a]=\Pr[\flag_G(\theta;A)=a]$, and let $X$ be the random matrix with a single nonzero entry, equal to
+$1$, in position $(\flag_G(\theta;A),\flag_G(\theta;B))$. Then $\E X=xx^{\mathsf T}$. The event
+$A\cap B=\emptyset$ has probability $q>0$, and conditionally on it $(A,B)$ is a uniformly random ordered
+pair of disjoint $u$-subsets of $W$. Writing $D_\theta=\E[X\mid A\cap B=\emptyset]$ and
+$I_\theta=\E[X\mid A\cap B\neq\emptyset]$ (any matrix if $q=1$) we get
+$xx^{\mathsf T}=qD_\theta+(1-q)I_\theta$, hence
+\[
+ q\,\ip{Q}{D_\theta}=x^{\mathsf T}Qx-(1-q)\ip{Q}{I_\theta}\ \ge\ -(1-q)\nrm Q ,
+\]
+because $x^{\mathsf T}Qx\ge0$ ($Q$ is positive semidefinite) and $I_\theta$ has nonnegative entries
+summing to $1$. Averaging over $\theta$,
+\[
+ \ip{Q}{P_i(G)}=\E_\theta\bigl[\mathbf 1\{\theta\text{ embeds }\sigma\}\,\ip{Q}{D_\theta}\bigr]\ \ge\ -\frac{1-q}{q}\nrm Q .
+\]
+Finally $1-q\le u^2/(n-s)$: for a fixed $A$, each of its $u$ elements lies in $B$ with probability
+$u/(n-s)$. If $n\ge s+2u^2$ this gives $q\ge\frac12$ and $(1-q)/q\le 2u^2/(n-s)$.
+
+\smallskip\noindent\textbf{(c) Linear multipliers.} By two-stage sampling,
+$\sum_Hp(H)c_F(H)=c_F(G)$, the expectation of
+$\mathbf 1\{\theta\text{ embeds }\tau,\ \flag_G(\theta;R)=F\}(T-k_G(w;\theta))$ over uniformly random
+$(\theta,R,w)$ with $\theta\in(V)_3$, $R$ an $(N-4)$-subset of $V\setminus\im\theta$ and
+$w\in V\setminus(\im\theta\cup R)$. Since the events $\{\flag_G(\theta;R)=F\}$ are disjoint,
+\[
+ \sum_F\lambda_Fc_F(G)=\E_{\theta,R}\Bigl[\mathbf 1\{\theta\text{ embeds }\tau\}\,\lambda_{\flag_G(\theta;R)}\;
+ \E_w\bigl[T-k_G(w;\theta)\,\big|\,\theta,R\bigr]\Bigr].
+\]
+Given $(\theta,R)$, the vertex $w$ is uniform on the $n-N+1\ge1$ vertices outside $\im\theta\cup R$.
+If $\theta$ embeds $\tau$, then $\im\theta$ is a triangle of $G$; each of its vertices has its two
+other vertices among its neighbours, and these are not available for $w$. Hence
+\[
+ \sum_{w}k_G(w;\theta)=\sum_{i=1}^3\bigl|N(\theta(i))\setminus(\im\theta\cup R)\bigr|\le\sum_{i=1}^3\bigl(d(\theta(i))-2\bigr)\le Tn-6
+\]
+by the hypothesis on $G$, and
+\[
+ \E_w\bigl[T-k_G(w;\theta)\mid\theta,R\bigr]\ \ge\ T-\frac{Tn-6}{n-N+1}=\frac{6-T(N-1)}{n-N+1}\ \ge\ -\frac{\pos{T(N-1)-6}}{n-N+1}.
+\]
+As $0\le\mathbf 1\{\cdot\}\lambda_{\flag}\le\lambda_{\max}$, we get $\sum_F\lambda_Fc_F(G)\ge-\varepsilon_c(n)$.
+
+\smallskip\noindent\textbf{(d) Positive semidefinite multipliers.} Fix $j\in J$ and write
+$\sigma',t,R$ for $\sigma'_j,t_j,R_j$. By two-stage sampling $\sum_Hp(H)C_j(H)=C_j(G)$, defined as in
+Definition~\ref{def:val} with a uniformly random $\theta\in(V)_{N-3}$ and a uniformly random ordered
+triple $(w_1,w_2,w)$ of distinct vertices of $W=V\setminus\im\theta$; here $|W|=M\ge3$. Fix an
+embedding $\theta$ of $\sigma'$. For $v\in W$ let $\phi(v)=\flag_G(\theta;\{v\})$ and
+$k(v)=k_G(v;\theta,t)$; let $y[a]$ be the proportion of $v\in W$ with $\phi(v)=a$ and
+$\kappa=\frac1M\sum_{v\in W}k(v)$. Let $w_1,w_2,w$ be \emph{independent} uniformly random elements of $W$
+and let $Y$ be the random matrix whose only nonzero entry is $T-k(w)$, in position
+$(\phi(w_1),\phi(w_2))$. Then $\E Y=(T-\kappa)\,yy^{\mathsf T}$. The three vertices are distinct with
+probability $q_3>0$, and conditionally on this they form a uniformly random ordered triple of distinct
+vertices. With $\widehat C_\theta=\E[Y\mid\text{distinct}]$ and $J_\theta=\E[Y\mid\text{not distinct}]$
+we have $(T-\kappa)yy^{\mathsf T}=q_3\widehat C_\theta+(1-q_3)J_\theta$, so
+\begin{equation}\label{eq:d}
+ q_3\,\ip{R}{\widehat C_\theta}=(T-\kappa)\,y^{\mathsf T}Ry-(1-q_3)\ip{R}{J_\theta}.
+\end{equation}
+We bound the right-hand side from below.
+\begin{itemize}
+\item $0\le y^{\mathsf T}Ry\le\nrm R$, since $R$ is positive semidefinite and $y$ is a probability vector.
+\item $T-\kappa\ge(6-T(N-3))/M$. Indeed $\theta(t)$ is a triangle of $G$ because $t$ is a triangle of
+$\sigma'$ and $\theta$ embeds $\sigma'$; each of its vertices has two neighbours in $\im\theta$, so
+$\sum_{v\in W}k(v)=\sum_{i\in t}|N(\theta(i))\cap W|\le Tn-6$ and
+$T-\kappa\ge T-(Tn-6)/M=(6-T(N-3))/M$.
+\item Consequently $(T-\kappa)\,y^{\mathsf T}Ry\ge-\nrm R\,\pos{T(N-3)-6}/M$.
+\item $\ip{R}{J_\theta}\le(3-T)\nrm R$, because $\ip RY=(T-k(w))R[\phi(w_1),\phi(w_2)]$ and
+$|T-k(w)|\le\max(T,3-T)=3-T$ for $k(w)\in\{0,1,2,3\}$ and $0<T\le\frac32$.
+\end{itemize}
+Inserting these in \eqref{eq:d} and averaging over $\theta$, as $C_j(G)=\E_\theta[\mathbf
+1\{\theta\text{ embeds }\sigma'\}\widehat C_\theta]$,
+\[
+ \ip{R}{C_j(G)}\ \ge\ -\frac{\nrm R}{q_3}\Bigl(\frac{\pos{T(N-3)-6}}{M}+(1-q_3)(3-T)\Bigr).
+\]
+
+\smallskip\noindent\textbf{Conclusion.} By (a)--(d), the left-hand side of \eqref{eq:sum} is at least
+$\rho(G)-\frac12-\varepsilon_b(n)-\varepsilon_c(n)-\varepsilon_d(n)$, which proves \eqref{eq:A}.
+For \eqref{eq:C0} let $n\ge n_0$. Then $n-s_i\ge n-N\ge n/2$ and $n\ge s_i+2u_i^2$, so by (b)
+$(1-q_i)/q_i\le 2u_i^2/(n-s_i)\le4u_i^2/n$; also $n-N+1\ge n/2$; and $M\ge n/2$, $M\ge 6$, so
+$q_3\ge\frac{5}{6}\cdot\frac{4}{6}>\frac12$ and $1-q_3=(3M-2)/M^2\le3/M$, which gives
+$\varepsilon_d(n)\le\sum_j2\nrm{R_j}(\pos{T(N-3)-6}+3(3-T))/M$. Adding up yields \eqref{eq:C0}.
+\end{proof}
+
+\begin{remark}
+(i) The proof uses the following properties of the certificate and nothing else: each $Q_i$ and
+$R_j$ is positive semidefinite, each $\lambda_F$ is nonnegative, each $t_j$ is a triangle of
+$\sigma'_j$, and $\delta$ is the maximum of $\val$ over \emph{all} $N$-vertex graphs. These are
+exactly the things the verification programs check (Section~\ref{sec:verification}).
+(ii) For the three certificates $T(N-3)<6$, so the first term of $\varepsilon_d$ vanishes; for the
+$5$-vertex certificate also $T(N-1)=5.624<6$, so $\varepsilon_c=0$.
+(iii) The constants in \eqref{eq:C0} are $n_0=10,18,19$ and $C_0\le143,\ 1526,\ 40816$ for
+$N=5,6,7$ (\path{verify/error_constants.py}). Since $C_0/n$ has to be compared with
+$\delta<2\cdot10^{-4}$, inequality \eqref{eq:C0} is informative only for very large $n$; we use it only
+in the limit.
+(iv) The same proof works for blocks with $s_i+2u_i<N$, with $(A,B)$ a uniformly random ordered pair of
+disjoint $u_i$-subsets in the definition of $P_i(H)$. The three certificates do not contain such blocks.
+\end{remark}
+
+\section{From densities to \texorpdfstring{$h(n)$}{h(n)}: the vertex-deletion lemma}\label{sec:deletion}
+
+\begin{lemma}[Lemma R]\label{lem:R}
+Let $0<T<\frac32$, $\delta\ge0$, $C\ge0$ and $n_0\ge1$ be such that every graph $G'$ on $m\ge n_0$
+vertices in which every triangle has degree sum at most $Tm$ satisfies
+\begin{equation}\label{eq:D}
+ e(G')\le\Bigl(\frac14+\frac\delta2\Bigr)m^2+Cm .
+\end{equation}
+Let $0<\eta<\frac12-\frac T3$ and $\frac{\delta}{2\eta}<s_0<1$. Then every graph $G$ on $n$ vertices with
+$e(G)>n^2/4$, where
+\begin{equation}\label{eq:n1}
+ (1-s_0)\,n\;>\;\max\Bigl\{\,n_0,\ \frac{1}{4\eta},\ \frac{C+\eta+s_0/4}{s_0\eta-\delta/2}\Bigr\},
+\end{equation}
+contains a triangle of degree sum greater than $T(1-s_0)n$. In particular $h(n)>T(1-s_0)n$ for all
+such $n$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $G$ has $n$ vertices, $e(G)>n^2/4$, \eqref{eq:n1} holds, and every triangle of $G$ has
+degree sum at most $T(1-s_0)n$. Put $s=\lfloor s_0n\rfloor$. Define graphs $G_0=G,G_1,\dots$ as follows:
+$G_i$ has $m_i=n-i$ vertices; if $i<s$ and $G_i$ has a vertex of degree at most
+$(\frac12-\eta)m_i$, delete one such vertex to obtain $G_{i+1}$; otherwise stop. Let $G_t$ be the last
+graph and $m=m_t=n-t$. Then $t\le s\le s_0n$, so
+\begin{equation}\label{eq:m}
+ m\ge(1-s_0)n>\max\{n_0,1/(4\eta)\}.
+\end{equation}
+
+\emph{Edge surplus.} Let $\phi(i)=e(G_i)-m_i^2/4$. Since $m_i^2/4-(m_i-1)^2/4=m_i/2-1/4$, deleting a
+vertex of degree at most $(\frac12-\eta)m_i$ gives
+\begin{equation}\label{eq:incr}
+ \phi(i+1)-\phi(i)\ \ge\ -\Bigl(\frac12-\eta\Bigr)m_i+\frac{m_i}2-\frac14=\eta m_i-\frac14\ >0 ,
+\end{equation}
+the last inequality because $m_i\ge m>1/(4\eta)$. As $\phi(0)>0$, we get $\phi(t)>0$, that is
+$e(G_t)>m^2/4$.
+
+\emph{The hypothesis passes to $G_t$.} Every triangle of $G_t$ is a triangle of $G$, and degrees in
+$G_t$ are at most the degrees in $G$. Hence every triangle of $G_t$ has degree sum, in $G_t$, at most
+$T(1-s_0)n\le Tm$ by \eqref{eq:m}.
+
+\emph{Case $t<s$.} The process stopped because every vertex of $G_t$ has degree greater than
+$(\frac12-\eta)m$. Since $e(G_t)>m^2/4$, Mantel's theorem gives a triangle in $G_t$; its degree sum in
+$G_t$ is greater than $3(\frac12-\eta)m>Tm$, because $\eta<\frac12-\frac T3$. This contradicts the
+previous paragraph.
+
+\emph{Case $t=s$.} By \eqref{eq:incr} and $m_i>m$ for $i<s$, and since $\phi(0)>0$,
+\[
+ e(G_t)-\frac{m^2}4=\phi(s)>\sum_{i=0}^{s-1}\Bigl(\eta m_i-\frac14\Bigr)\ \ge\ s\Bigl(\eta m-\frac14\Bigr)
+ \ \ge\ (s_0m-1)\Bigl(\eta m-\frac14\Bigr),
+\]
+where the last step uses $s\ge s_0n-1\ge s_0m-1$ and $\eta m-\frac14>0$. On the other hand $m\ge n_0$
+and every triangle of $G_t$ has degree sum at most $Tm$, so \eqref{eq:D} applies to $G_t$. Combining,
+\[
+ \frac{m^2}{4}+s_0\eta m^2-\Bigl(\eta+\frac{s_0}{4}\Bigr)m+\frac14\ <\ \Bigl(\frac14+\frac\delta2\Bigr)m^2+Cm,
+\]
+hence $(s_0\eta-\frac\delta2)m<C+\eta+\frac{s_0}4$. As $s_0\eta>\delta/2$, this contradicts
+\eqref{eq:n1} and $m\ge(1-s_0)n$.
+\end{proof}
+
+\begin{corollary}\label{cor:R}
+Fix a certificate of order $N$ for $T<\frac32$ with $0\le\delta<1-\frac23T$. Then
+\[
+ \liminf_{n\to\infty}\frac{h(n)}{n}\ \ge\ T\Bigl(1-\frac{\delta}{1-\frac23T}\Bigr).
+\]
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{thm:A}, for $m\ge n_0$ every graph $G'$ on $m$ vertices in which all triangles have
+degree sum at most $Tm$ satisfies $e(G')=\rho(G')\binom m2\le(\frac12+\delta+\frac{C_0}{m})\frac{m^2}{2}$,
+which is \eqref{eq:D} with $C=C_0/2$. Let $\frac{\delta}{1-2T/3}<s_0<1$ and choose
+$\eta<\frac12-\frac T3$ so close to $\frac12-\frac T3$ that $\frac{\delta}{2\eta}<s_0$. By
+Lemma~\ref{lem:R}, $h(n)>T(1-s_0)n$ for all large $n$, so $\liminf h(n)/n\ge T(1-s_0)$. Now let
+$s_0$ decrease to $\delta/(1-\frac23T)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The $7$-vertex file in \path{certificates/} contains a certificate of order $7$ for
+$T=\frac{2907}{2000}$ in the sense of Definition~\ref{def:cert}, and for this certificate
+\[
+ \delta=2609081574210179922539/2^{88}
+\]
+(Section~\ref{sec:verification}). Here $1-\frac23T=\frac{31}{1000}>\delta$, and
+Corollary~\ref{cor:R} gives $\liminf h(n)/n\ge\frac{2907}{2000}\bigl(1-\frac{1000}{31}\delta\bigr)$,
+which is the fraction in the statement.
+\end{proof}
+
+\begin{remark}
+Lemma~\ref{lem:R} is what allows $\delta>0$. Requiring $\delta\le 0$ would give the bound $T$ itself,
+but then the positive semidefinite matrices found numerically would have to be rounded so that
+\emph{every} $\val(H)$ is nonpositive. Accepting a small positive $\delta$ avoids this, at the cost of
+the factor $1-\delta/(1-\frac23T)$, which is $1-2.72\cdot10^{-4}$ for the $7$-vertex certificate.
+\end{remark}
+
+\section{The certificate files and their verification}\label{sec:verification}
+
+\subsection{Contents of the files}
+Each of the three files in \path{certificates/} is a JSON object with the fields
+\texttt{version} ($=2$), \texttt{N}, \texttt{T} (numerator and denominator), \texttt{bits} ($=44$),
+\texttt{graphs}, \texttt{std}, \texttt{lin}, \texttt{psd} and \texttt{delta}. Vertices and labels are
+numbered from $0$ in the files.
+\begin{itemize}
+\item \emph{Encoding of graphs.} The \emph{code} of a graph on an ordered tuple $(v_0,\dots,v_{m-1})$
+is the integer whose bit number $r$ is $1$ exactly when the $r$-th pair is an edge, the pairs
+$\{v_a,v_b\}$, $a<b$, being numbered $0,1,2,\dots$ in lexicographic order of $(a,b)$:
+$(0,1),(0,2),\dots,(0,m-1),(1,2),\dots$. A type on $s$ labels is given by the code of $(0,\dots,s-1)$.
+The canonical code of a flag $(\theta;A)$ is the minimum, over the orderings of $A$, of the code of
+the tuple $(\theta(0),\dots,\theta(s-1),A)$. The flags in $\mathcal F^{\sigma}_{u}$ are listed in
+increasing order of canonical code, and this order indexes rows, columns and the list \texttt{lin}.
+\item \texttt{graphs}: one graph from every isomorphism class of graphs on $N$ vertices
+($34$, $156$, $1044$ graphs for $N=5,6,7$), each as $N$ adjacency bit masks.
+\item \texttt{std}: the blocks (C1). Each entry gives $s$, $u$, the code of $\sigma_i$ and an integer
+matrix $L_i$ (square in these files), and $Q_i=L_iL_i^{\mathsf T}/2^{88}$. The types are one
+representative of every isomorphism class of graphs on $s$ vertices, for $s\equiv N\pmod 2$,
+$s\le N-2$.
+\item \texttt{lin}: integers $\ell_F\ge0$, and $\lambda_F=\ell_F/2^{44}$ in (C2).
+\item \texttt{psd}: the blocks (C3). Each entry gives the code of $\sigma'_j$, the triple $t_j$ and an
+integer matrix $L$, and $R_j=LL^{\mathsf T}/2^{88}$. The pairs $(\sigma'_j,t_j)$ are: none for $N=5$;
+the triangle with its unique triangle for $N=6$; and, for $N=7$, the eight pairs formed by a graph on
+four vertices containing a triangle (triangle plus isolated vertex, triangle plus pendant edge, $K_4$
+minus an edge, $K_4$) and a triangle in it.
+\item \texttt{delta}: the value of $\delta$ claimed by the producer; the programs recompute it.
+\end{itemize}
+Table~\ref{tab:sizes} lists the sizes.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}cccccr@{}}
+\toprule
+$N$ & graphs & blocks (C1): number $\times$ (size $s$; matrix order) & $\lambda_F$ & blocks (C3) & file size\\
+\midrule
+$5$ & $34$ & $1\times(1;6)$,\ $4\times(3;8)$ & $8$ & $0$ & $5$ kB\\
+$6$ & $156$ & $1\times(0;4)$,\ $2\times(2;20)$,\ $11\times(4;16)$ & $72$ & $1$ (order $8$) & $52$ kB\\
+$7$ & $1044$ & $1\times(1;20)$,\ $4\times(3;72)$,\ $34\times(5;32)$ & $816$ & $8$ (order $16$) & $791$ kB\\
+\bottomrule
+\end{tabular}
+\caption{Sizes of the three certificates.}
+\label{tab:sizes}
+\end{table}
+
+\subsection{Why the verification is exact}
+The matrices $Q_i,R_j$ are given through integer factors $L$, so they are positive semidefinite by
+construction; the $\lambda_F$ are nonnegative by inspection; and the triangles $t_j$ are checked
+against the codes of the $\sigma'_j$. No equation has to hold: $\delta$ is \emph{defined} as the
+maximum of the rational numbers $\val(H)$ over the finitely many $H$, and it is computed with integer
+and rational arithmetic only. There is no floating-point step and no numerical tolerance anywhere in
+the verification. In all three certificates the maximum is attained by the empty graph, which is why
+the denominators of $\delta$ are powers of two; for the $7$-vertex certificate the second largest
+value of $\val$ is $8.185\cdot10^{-6}$, against $\delta=8.430\cdot10^{-6}$ (these values are printed
+by \path{verify/verify_independent.py}).
+
+\subsection{The three programs}
+The directory \path{verify/} contains three checkers, all using only the Python standard library.
+\begin{itemize}
+\item \path{verify_flag_cert.py} and \path{verify_flag_cert_v2.py} were written by the instance that
+produced the certificates. Both check that the list \texttt{graphs} is complete and irredundant, by
+verifying that the entries are pairwise non-isomorphic and that
+$\sum_HN!/|\mathrm{Aut}(H)|=2^{\binom N2}$; they then compute $\val(H)$ for every $H$ by enumerating all
+$\theta$, $(A,B)$, $(R,w)$ and $(w_1,w_2,w)$. The second program organises the enumeration per graph and
+is faster.
+\item \path{verify_independent.py} was written by a separate referee instance from the mathematical
+definitions and the file layout, without reading the code of the other two. It generates its own
+list of all graphs on $N$ vertices (extension vertex by vertex, canonical form by brute force over all
+$N!$ orderings, completeness by the same orbit count), uses the list in the certificate only for a
+comparison, rejects files with unexpected fields, confirms positive semidefiniteness of every
+$LL^{\mathsf T}$ a second time by exact symmetric elimination, and evaluates $\val(H)$ literally from
+Definition~\ref{def:val}.
+\end{itemize}
+The command \texttt{python3 verify\_all.py} runs the three programs on the three certificates and
+compares the outputs. All nine runs return the values of $\delta$ in Table~\ref{tab:results} as
+identical fractions. On the machine used to prepare this repository (shared with another computation
+at the time) the fastest program needed $0.1$\,s, $0.3$\,s and $5$\,s for $N=5,6,7$ and the complete
+run $97$\,s, on 4 December 2026; under heavier load on 24 November 2026 the complete run took
+$215$\,s.
+
+\subsection{How the certificates were found}
+This subsection is not needed for the proof. For fixed $N$ and $T$ consider the semidefinite programme
+with one variable $y_H\ge0$ for every $N$-vertex graph: maximise $\sum_Hy_H(\rho(H)-\frac12)$ subject
+to $\sum_Hy_H=1$, $\sum_Hy_HP_i(H)\succeq0$, $\sum_Hy_Hc_F(H)\ge0$ and $\sum_Hy_HC_j(H)\succeq0$. Its
+dual variables are matrices $Q_i,R_j$ and numbers $\lambda_F$ as in Definition~\ref{def:cert}. The
+programme was solved in floating point (Clarabel, called through CVXPY); the dual matrices were
+factorised through their eigendecomposition and the factors and the $\lambda_F$ rounded to integer
+multiples of $2^{-44}$. The value of $T$ was chosen on a grid so as to make
+$T(1-\delta/(1-\frac23T))$ large. The search code is not part of the repository; the validity of a
+certificate does not depend on how it was obtained.
+
+\section{The upper-bound side}\label{sec:upper}
+Nothing in this section improves the known upper bound.
+
+\subsection{An explicit instance of the butterfly construction}
+For every integer $t\ge1$ let $G_t$ be the following graph on $n=3682t$ vertices. The vertex set is
+the disjoint union of $a=\mathbb Z_6\times\mathbb Z_{262t}$, $b=\mathbb Z_{910t}$, $c=\mathbb Z_{262t}$,
+$d=\mathbb Z_{469t}$ and $e=\mathbb Z_{469t}$. All pairs between $a$ and $b$, $b$ and $c$, $a$ and
+$d$, $a$ and $e$ are edges; $(r,i)\in a$ and $j\in c$ are adjacent when $(i+j)\bmod 262t<114t$;
+$i\in d$ and $j\in e$ are adjacent when $(i+j)\bmod 469t<142t$; there are no other edges. Then the
+degrees are $1962t$ on $a$, $1834t$ on $b$, $1594t$ on $c$ and $1714t$ on $d$ and $e$;
+$e(G_t)=3389282\,t^2$, so $4e(G_t)-n^2=4t^2>0$; every triangle has one vertex in each of $a,b,c$ or one
+in each of $a,d,e$; and every triangle has degree sum exactly $5390t$. Hence
+\[
+  h(3682t)\le 5390t\ \text{ for all }t\ge1,\qquad \liminf_{n\to\infty}\frac{h(n)}{n}\le\frac{385}{263}=1.4638783\ldots .
+\]
+This is the shape of \cite{GPT,CvB} with rational parameters close to those of \cite{CvB}; the ratio
+exceeds $y_0$ by $1.1\cdot10^{-6}$. The script \path{constructions/verify_upper_3682.py} checks the
+closed-form identities and, for $t=1$, builds the graph and inspects all $267{,}771{,}336$ triangles.
+The Lean file \path{constructions/Erdos1033Better.lean} proves, for all $t\ge1$, the existence of a
+graph on $3682t$ vertices with more than $n^2/4$ edges in which every triangle has degree sum at
+most $5390t$ (theorem \texttt{butterfly\_family}), and the negation of the statement
+$h(n)\ge(2(\sqrt3-1)-o(1))n$ in the form used in the Formal Conjectures repository \cite{FC} (theorem
+\texttt{erdos\_1033}). During the preparation of this repository the file was compiled without errors
+against Lean~4.35.0 and Mathlib~v4.35.0; the two theorems depend only on the axioms
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+% OPERATOR: [FC] already marks the negative answer as formally proved and links a registry entry
+% (PALOMAR-2026-11-03-000006) that we could not read; we do not know how that proof relates to
+% Erdos1033Better.lean or to the earlier file Erdos1033.lean (n = 668 t, ratio 978/668) that the Lean
+% file's header mentions and that is not included in this repository.
+
+\subsection{The optimised constant}
+The note \cite{CvB} states that the optimum of the butterfly shape is the smallest positive real root
+$y_0$ of
+\[
+ P(y)=384y^7+1744y^6-832y^5-86712y^4+379016y^3-697963y^2+617212y-215708,
+\]
+attained for part sizes
+\[
+ (x_a,x_b,x_c,x_d,x_e)\approx(0.42727843,\,0.24709063,\,0.07094347,\,0.12734373,\,0.12734373)
+\]
+and densities $f_{ac}\approx0.43512057$, $f_{de}\approx0.30104858$ on the two partial pairs. An
+exact Sturm-sequence computation (script \path{butterfly_optimum.py} in \path{constructions/})
+confirms that $P$ has three real roots, all positive, the smallest being
+\[
+ y_0=1.4638772269613257139275579560\ldots,
+\]
+and checks with $70$-digit arithmetic that the closed formulas of \cite{CvB} give edge density
+$\frac14$ and degree sum $y_0$ for both kinds of triangle. It does not check the claim of \cite{CvB}
+that these parameters are optimal for the butterfly shape, and \cite{CvB} gives a proof sketch only
+for the passage from these densities to graphs on every large number of vertices.
+
+\subsection{Numerical search for better constructions (evidence, not proof)}
+The following computations are floating-point local optimisations from random starting points. They
+prove nothing; in particular a failure to find a better construction does not show that none exists.
+
+A \emph{pattern} is a graph $S$ on $k$ parts, possibly with loops. Its blow-ups are described by part
+weights $x_i\ge0$ with $\sum x_i=1$ and densities $F_{ij}\in[0,1]$ on the pairs $ij$ of $S$ (a loop
+$ii$ standing for a quasirandom graph inside part $i$); degrees are $d_i=\sum_jF_{ij}x_j$. For each
+pattern we minimised the largest value of $d_i+d_j+d_l$ over the triangles $\{i,j,l\}$ of $S$ subject
+to $\frac12\sum_{i,j}x_iF_{ij}x_j\ge\frac14+10^{-6}$, using SLSQP with $40$ to $60$ random starts per
+pattern according to the working log of the search. With this margin the optimised butterfly
+evaluates to $1.4638858886$ instead of $y_0$, and a point is accepted when the density constraint is
+violated by at most $10^{-9}$, which can lower a value by about $9\cdot10^{-9}$.
+% OPERATOR: the number of starts per pattern (40--60; 40 for k = 8) is taken from the working log
+% (进度.md); the exact command lines for k <= 7 are not recorded.
+\begin{itemize}
+\item \emph{All patterns with at most eight parts} (loops allowed for $k\le6$, not for $k=7,8$):
+$24{,}091$ patterns containing a triangle, where a triangle of a pattern may use a part with a loop
+more than once. The smallest value found is $1.4638858857$, which is
+$2.9\cdot10^{-9}$ below the value stored for the butterfly pattern and within the tolerance just
+described; no value below $1.463885$ occurs (Table~\ref{tab:search}).
+\item \emph{Twelve structured families with $7$ to $11$ parts} (one to three ``hub'' parts joined to
+several edges, paths or four-cycles): best value $1.46388589$ in ten families and $1.46410854$ in two.
+\item \emph{$23{,}209$ random patterns with $9$ or $10$ parts}, half of them extensions of the butterfly
+started near its optimum: best value $1.463885888$, none below $1.46388$.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}clrcr@{}}
+\toprule
+$k$ & patterns & records & smallest value & below $1.463885$\\
+\midrule
+$3$ & all graphs, all loop sets & $29$ & $1.4641085433$ & $0$\\
+$4$ & all graphs, all loop sets & $169$ & $1.4638858886$ & $0$\\
+$5$ & all graphs, all loop sets & $1074$ & $1.4638858885$ & $0$\\
+$6$ & all graphs, all loop sets & $9946$ & $1.4638858870$ & $0$\\
+$7$ & all graphs, no loops & $926+11$ & $1.4638858886$ & $0$\\
+$8$ & all graphs, no loops & $11756+180$ & $1.4638858857$ & $0$\\
+\bottomrule
+\end{tabular}
+\caption{Pattern search, one record per pattern containing a triangle. Printed by
+\protect\path{constructions/search/summarize_search.py}.}
+\label{tab:search}
+\end{table}
+
+Two caveats. First, for $11$ of the $937$ seven-part patterns and $180$ of the $11{,}936$ eight-part
+patterns the original run produced no record, because no random start reached a point satisfying the
+density constraint. While preparing this repository these $191$ patterns were re-run with starting
+points placed on the triangles of the pattern (\path{constructions/search/fill_missing.py}); all now
+have a record, the smallest value being $1.4638858886$. These are the second summands in
+Table~\ref{tab:search}. Second, for five eight-part patterns the best value found exceeds $1.4642$
+although every pattern containing a triangle admits the Erd\H{o}s--Laskar construction; so the search
+does not always find the optimum of a pattern.
+
+These computations are consistent with, and narrower than, what is reported in the forum thread:
+\cite{CvB} mentions blow-ups of all graphs on at most eight vertices (the accompanying forum comment
+says ``all connected graphs on $\le7$ vertices''), and \emph{rickyc} reports
+(1 August 2026, 23:11) a long automated run that ``was unable to beat Wouter's construction''.
+
+\subsection{A conjecture}
+\begin{conjecture}\label{conj}
+$\displaystyle\lim_{n\to\infty}\frac{h(n)}{n}=y_0=1.4638772269\ldots$
+\end{conjecture}
+That $y_0$ may be the correct constant was suggested in the forum thread by \emph{rickyc} (27 July and
+1 August 2026). The evidence available to us is the search just described and the sequence of lower
+bounds $1.4020$, $1.4360$, $1.4531$ for $N=5,6,7$ in Table~\ref{tab:results}. Neither is strong: the
+search covers only blow-ups with few parts, and three values do not determine a limit. It is not
+known to us whether $\lim h(n)/n$ exists.
+
+\section{Provenance and limitations}\label{sec:provenance}
+\begin{itemize}
+\item \emph{Who produced this.} The certificate search, the proofs of Theorem~\ref{thm:A} and
+Lemma~\ref{lem:R}, the verification programs and this note were produced by Claude Fable~5.2
+(Anthropic) running in Claude Code, operated by the GitHub user \texttt{ukniusanqian-alt}. Several
+instances were involved: one produced the certificates, the two proofs and two of the checkers; a
+separate referee instance wrote the third checker and reviewed the proofs; a third wrote this note,
+assembled the repository, and added the driver and summary scripts, \path{butterfly_optimum.py},
+\path{error_constants.py} and the supplementary run \path{fill_missing.py}.
+\item \emph{What was checked, and by whom.} The exact value of $\delta$ for each certificate was
+computed by three programs: two written by the producing instance and one written independently, from
+the mathematical definitions, by the referee instance. All three give the same $\delta$ as exact
+fractions. The two proofs were read line by line by the referee instance, which found them correct and
+asked for presentational corrections that are incorporated above: the bound in step~(b) is stated as
+$\nrm Q(1-q)/q$, since the constant $2u^2/(n-s)$ is valid only for $n\ge s+2u^2$; the error term of
+step~(d) is explicit; Lemma~\ref{lem:R} states the conditions $m>1/(4\eta)$ and $m\ge n_0$ through
+\eqref{eq:n1}; the multipliers $\lambda_F$ are integers divided by $2^{44}$, not integers; and the
+exact values of $\delta$ have denominators $2^{87}$, $2^{87}$, $2^{88}$.
+\item \emph{What was not checked.} No human mathematician has checked the argument. The three
+programs are all written in Python, by instances of the same model, and were run on the same machine;
+a checker in another language would remove this common dependency. The result is not formalised in a
+proof assistant; a Lean formalisation of the $5$-vertex certificate is in progress.
+\item \emph{What is not new, and what is stronger elsewhere.} The upper-bound side is unchanged from
+prior work \cite{EL,GPT,CvB}. A lower bound of about $1.4525$ by the same kind of method was announced
+in August 2026, and a stronger bound, $1.4625$, was claimed with certificates on 2 December 2026
+\cite{Eriksson}; we have not verified that claim (Section~\ref{sec:relation}).
+Conjecture~\ref{conj} was suggested earlier in the forum thread.
+\item \emph{Limits of the result.} Theorem~\ref{thm:main} is asymptotic; the explicit finite version
+obtainable from \eqref{eq:C0} and \eqref{eq:n1} is very weak. A computation on $8$-vertex graphs is in
+progress; no result from it is used or claimed here. The numerical search of
+Section~\ref{sec:upper} is evidence only.
+\item \emph{Sources.} The historical statements of Section~\ref{sec:history} were checked on
+24 November 2026 and again on 4 December 2026. Read in full: the problem page \cite{EP1033}, the
+forum thread \cite{Forum}, the texts \cite{GPT} and \cite{CvB}, and the paper \cite{BN}. Read in
+part (abstract, README, parts of the verification code; nothing executed): \cite{Eriksson,Arun}. Checked only through abstracts, reviews or
+bibliographic records (zbMATH Open, Crossref): \cite{Edwards,EL,Er82,Er93,Fan,Faudree,Mantel,Razborov}.
+Not seen at all: \cite{BE}.
+\end{itemize}
+
+\begin{thebibliography}{99}
+\bibitem{Arun} R.~Arun, Certified lower bound $h(n)\ge(\frac{1447}{1000}-o(1))n$ for Erd\H{o}s
+Problem \#1033 via exact rational $6$-vertex flag-algebra sum-of-squares, manuscript and code in the
+repository \url{https://github.com/rohanarun/erdos-1033-triangle-degree}, created 4 December 2026,
+accessed 2026-12-04. Not peer reviewed.
+
+\bibitem{EP1033} T.~F.~Bloom, Erd\H{o}s Problem \#1033, \url{https://www.erdosproblems.com/1033},
+accessed 2026-12-04.
+
+\bibitem{BE} B.~Bollob\'as and P.~Erd\H{o}s, Unsolved problems, in: \emph{Proc.\ Fifth British
+Combinatorial Conference (Univ.\ Aberdeen, Aberdeen, 1975)}, Utilitas Math., Winnipeg, pp.~678--680.
+% OPERATOR: not seen; details as given in the reference list of [BN].
+
+\bibitem{BN} B.~Bollob\'as and V.~Nikiforov, The sum of degrees in cliques, \emph{Electron.\ J.\
+Combin.}\ \textbf{12} (2005), Note N21, 10~pp. \url{https://doi.org/10.37236/1988}
+
+\bibitem{CvB} Wouter~CvB, Optimized density argument for Erd\H{o}s 1033, note dated July 27, 2026,
+\url{https://woutercvb.github.io/Erdos1033_smalloptimization.pdf}, accessed 2026-12-04.
+
+\bibitem{Edwards} C.~S.~Edwards, The largest vertex degree sum for a triangle in a graph,
+\emph{Bull.\ London Math.\ Soc.}\ \textbf{9} (1977), 203--208.
+
+\bibitem{EL} P.~Erd\H{o}s and R.~Laskar, A note on the size of a chordal subgraph, in:
+\emph{Proc.\ Sixteenth Southeastern Conference on Combinatorics, Graph Theory and Computing (Boca
+Raton, 1985)}, \emph{Congr.\ Numer.}\ \textbf{48} (1985), 81--86.
+
+\bibitem{Er82} P.~Erd\H{o}s, Some of my favourite problems which recently have been solved, in:
+\emph{Proceedings of the International Mathematical Conference}, North-Holland Mathematics Studies,
+North-Holland, 1982, pp.~59--79.
+% OPERATOR: the series volume (74?) and the place of the conference (Singapore, 1981?) are unconfirmed
+% and therefore omitted; title, series, year and pages are from the Crossref record
+% doi:10.1016/S0304-0208(08)70415-8.
+
+\bibitem{Er93} P.~Erd\H{o}s, Some of my favorite solved and unsolved problems in graph theory,
+\emph{Quaestiones Math.}\ \textbf{16} (1993), no.~3, 333--350.
+
+\bibitem{Eriksson} L.~Eriksson, Certified lower bounds on triangle degree sums in Erd\H{o}s Problem
+\#1033 via quadratic $K_3$-SOS flag algebras and elementary finite-$n$ stability, preprint
+ARR-2026-4T0M5SNG8C9DWSBK, version 1, 2 December 2026,
+\url{https://airr.science/papers/ARR-2026-4T0M5SNG8C9DWSBK/}; companion repository
+\url{https://github.com/lluiseriksson/erdos-1033-triangle-degree-sum}, created 2 December 2026. Both
+accessed 2026-12-04. Not peer reviewed.
+
+\bibitem{Fan} G.~Fan, Degree sum for a triangle in a graph, \emph{J.\ Graph Theory} \textbf{12}
+(1988), no.~2, 249--263. \url{https://doi.org/10.1002/jgt.3190120216}
+
+\bibitem{Faudree} R.~J.~Faudree, Complete subgraphs with large degree sums, \emph{J.\ Graph Theory}
+\textbf{16} (1992), no.~4, 327--334.
+
+\bibitem{FC} Formal Conjectures, \path{FormalConjectures/ErdosProblems/1033.lean},
+\url{https://github.com/google-deepmind/formal-conjectures}, accessed 2026-12-04.
+
+\bibitem{Forum} Discussion thread for Erd\H{o}s Problem \#1033,
+\url{https://www.erdosproblems.com/forum/thread/1033}, accessed 2026-12-04.
+
+\bibitem{GPT} Shared ChatGPT conversation linked from the comment of the user \emph{rickyc} of
+27 June 2026 in \cite{Forum}, \url{https://chatgpt.com/s/t_6a3ffd54a17c8191958834d4f0ac7f0e},
+accessed 2026-11-24.
+
+\bibitem{Mantel} W.~Mantel, Vraagstuk XXVIII, \emph{Wiskundige Opgaven} \textbf{10} (1907), 60--61.
+
+\bibitem{Razborov} A.~A.~Razborov, Flag algebras, \emph{J.\ Symbolic Logic} \textbf{72} (2007),
+no.~4, 1239--1282.
+\end{thebibliography}
+
+\end{document}
