@@ -1,0 +1,6 @@
+N = 7, T = 2907/2000 = 1.45350000, 1044 graphs
+graph list: complete and irredundant (orbit count = 2^21)
+delta = max_H (*) = 2609081574210179922539/309485009821345068724781056
+      ~ 8.430397e-06
+CERTIFIED:  liminf h(n)/n >= T(1 - delta/(1-2T/3)) >= 18163809/12500000  (= 1.45310472)
+(Fan 1988: 21/16 = 1.3125)

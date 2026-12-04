@@ -1,0 +1,29 @@
+certificate: certificates/cert_N5_T14060.json
+  std[0]: level=5 s=1 u=2 sigma=0  flags=6  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 0.8242
+  std[1]: level=5 s=3 u=1 sigma=0  flags=8  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 1.433
+  std[2]: level=5 s=3 u=1 sigma=4  flags=8  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 6.849
+  std[3]: level=5 s=3 u=1 sigma=3  flags=8  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 20.82
+  std[4]: level=5 s=3 u=1 sigma=7  flags=8  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 3.149
+  lin: 8 multipliers, all integers >= 0 (min 1830461902684, max 168648999909400; as reals 0.104 .. 9.587)
+N = 5, T = 703/500 = 1.406000, bits = 44   [structural checks done, 0.0s]
+regenerated 34 graphs on 5 vertices; orbit count sum N!/|Aut| = 2^10 confirmed  [0.2s]
+certificate's graph list: 34 entries, 34 distinct classes, equal to my list as a set: True
+evaluated val(H) for all 34 graphs  [0.2s]
+top values of val(H) (code, edges-density, val as float):
+   H=0  rho=0  std=5.001802e-01 lin=0.000000e+00 psd=0.000000e+00   val=1.801891354435e-04
+   H=126  rho=3/5  std=-9.981986e-02 lin=0.000000e+00 psd=0.000000e+00   val=1.801361482515e-04
+   H=15  rho=2/5  std=1.001801e-01 lin=0.000000e+00 psd=0.000000e+00   val=1.801340634630e-04
+   H=31  rho=1/2  std=-3.890353e-01 lin=3.892154e-01 psd=0.000000e+00   val=1.800513095914e-04
+   H=254  rho=7/10  std=1.878053e-01 lin=-3.876253e-01 psd=0.000000e+00   val=1.800395741113e-04
+   H=1  rho=1/10  std=4.001799e-01 lin=0.000000e+00 psd=0.000000e+00   val=1.799186560463e-04
+   H=23  rho=2/5  std=-5.758693e-01 lin=6.760492e-01 psd=0.000000e+00   val=1.798620429339e-04
+   H=127  rho=7/10  std=5.982083e-01 lin=-7.980285e-01 psd=0.000000e+00   val=1.798537014775e-04
+smallest val(H): -4.302317e-01
+
+delta (mine)    = 27882918176210589741207/154742504910672534362390528
+delta (claimed) = 27882918176210589741207/154742504910672534362390528
+delta as float  = 1.801891354434674e-04
+EXACT MATCH     = True
+T (1 - delta/(1-2T/3)) = 2549072918072562087213347022449/1818224432700402278758088704000
+                       = 1.401957245886...  (truncated)
+total time 0.2s

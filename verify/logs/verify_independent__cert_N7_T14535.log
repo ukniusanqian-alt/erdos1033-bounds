@@ -1,0 +1,71 @@
+certificate: certificates/cert_N7_T14535.json
+  std[0]: level=7 s=1 u=3 sigma=0  flags=20  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 68.59
+  std[1]: level=7 s=3 u=2 sigma=0  flags=72  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 5.7
+  std[2]: level=7 s=3 u=2 sigma=4  flags=72  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 296.1
+  std[3]: level=7 s=3 u=2 sigma=3  flags=72  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 207.6
+  std[4]: level=7 s=3 u=2 sigma=7  flags=72  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 20.6
+  std[5]: level=7 s=5 u=1 sigma=0  flags=32  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 0.0005255
+  std[6]: level=7 s=5 u=1 sigma=512  flags=32  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 0.2243
+  std[7]: level=7 s=5 u=1 sigma=17  flags=32  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 34.25
+  std[8]: level=7 s=5 u=1 sigma=514  flags=32  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 7.067
+  std[9]: level=7 s=5 u=1 sigma=19  flags=32  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 0.1074
+  std[10]: level=7 s=5 u=1 sigma=672  flags=32  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 15.85
+  std[11]: level=7 s=5 u=1 sigma=648  flags=32  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 145.5
+  std[12]: level=7 s=5 u=1 sigma=529  flags=32  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 0.06662
+  std[13]: level=7 s=5 u=1 sigma=688  flags=32  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 78.27
+  std[14]: level=7 s=5 u=1 sigma=149  flags=32  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 94.91
+  std[15]: level=7 s=5 u=1 sigma=840  flags=32  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 0.002597
+  std[16]: level=7 s=5 u=1 sigma=680  flags=32  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 67.34
+  std[17]: level=7 s=5 u=1 sigma=153  flags=32  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 117.5
+  std[18]: level=7 s=5 u=1 sigma=531  flags=32  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 0.004603
+  std[19]: level=7 s=5 u=1 sigma=151  flags=32  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 52.61
+  std[20]: level=7 s=5 u=1 sigma=968  flags=32  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 0.3669
+  std[21]: level=7 s=5 u=1 sigma=155  flags=32  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 254.4
+  std[22]: level=7 s=5 u=1 sigma=696  flags=32  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 164.4
+  std[23]: level=7 s=5 u=1 sigma=481  flags=32  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 428.5
+  std[24]: level=7 s=5 u=1 sigma=665  flags=32  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 65.62
+  std[25]: level=7 s=5 u=1 sigma=621  flags=32  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 0.00957
+  std[26]: level=7 s=5 u=1 sigma=497  flags=32  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 110.8
+  std[27]: level=7 s=5 u=1 sigma=993  flags=32  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 170.3
+  std[28]: level=7 s=5 u=1 sigma=969  flags=32  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 0.3023
+  std[29]: level=7 s=5 u=1 sigma=669  flags=32  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 222.7
+  std[30]: level=7 s=5 u=1 sigma=126  flags=32  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 0.01188
+  std[31]: level=7 s=5 u=1 sigma=1016  flags=32  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 46.7
+  std[32]: level=7 s=5 u=1 sigma=1004  flags=32  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 2.02
+  std[33]: level=7 s=5 u=1 sigma=761  flags=32  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 200.7
+  std[34]: level=7 s=5 u=1 sigma=382  flags=32  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 43.76
+  std[35]: level=7 s=5 u=1 sigma=1005  flags=32  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 290.7
+  std[36]: level=7 s=5 u=1 sigma=989  flags=32  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 23.23
+  std[37]: level=7 s=5 u=1 sigma=1021  flags=32  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 21.65
+  std[38]: level=7 s=5 u=1 sigma=1023  flags=32  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 0.01433
+  lin: 816 multipliers, all integers >= 0 (min 2586059329, max 495262249812931; as reals 0.000147 .. 28.15)
+  psd[0]: s=4 sigma'=56 tri=[1, 2, 3] is a triangle of sigma'; R=L*L^T rebuilt, exact PSD test passed
+  psd[1]: s=4 sigma'=60 tri=[1, 2, 3] is a triangle of sigma'; R=L*L^T rebuilt, exact PSD test passed
+  psd[2]: s=4 sigma'=47 tri=[0, 1, 2] is a triangle of sigma'; R=L*L^T rebuilt, exact PSD test passed
+  psd[3]: s=4 sigma'=47 tri=[0, 2, 3] is a triangle of sigma'; R=L*L^T rebuilt, exact PSD test passed
+  psd[4]: s=4 sigma'=63 tri=[0, 1, 2] is a triangle of sigma'; R=L*L^T rebuilt, exact PSD test passed
+  psd[5]: s=4 sigma'=63 tri=[0, 1, 3] is a triangle of sigma'; R=L*L^T rebuilt, exact PSD test passed
+  psd[6]: s=4 sigma'=63 tri=[0, 2, 3] is a triangle of sigma'; R=L*L^T rebuilt, exact PSD test passed
+  psd[7]: s=4 sigma'=63 tri=[1, 2, 3] is a triangle of sigma'; R=L*L^T rebuilt, exact PSD test passed
+N = 7, T = 2907/2000 = 1.453500, bits = 44   [structural checks done, 30.2s]
+regenerated 1044 graphs on 7 vertices; orbit count sum N!/|Aut| = 2^21 confirmed  [48.1s]
+certificate's graph list: 1044 entries, 1044 distinct classes, equal to my list as a set: True
+evaluated val(H) for all 1044 graphs  [89.4s]
+top values of val(H) (code, edges-density, val as float):
+   H=0  rho=0  std=5.000084e-01 lin=0.000000e+00 psd=0.000000e+00   val=8.430397245141e-06
+   H=63  rho=2/7  std=2.142939e-01 lin=0.000000e+00 psd=0.000000e+00   val=8.184923080269e-06
+   H=2046  rho=10/21  std=2.381769e-02 lin=0.000000e+00 psd=0.000000e+00   val=8.170220236036e-06
+   H=32700  rho=4/7  std=-7.142042e-02 lin=0.000000e+00 psd=0.000000e+00   val=8.152673504282e-06
+   H=65468  rho=13/21  std=7.886199e-01 lin=-1.667157e-04 psd=-9.074927e-01   val=8.121285033519e-06
+   H=4094  rho=11/21  std=-7.189108e-01 lin=2.464216e-04 psd=6.948630e-01   val=8.119121571842e-06
+   H=127  rho=1/3  std=9.500427e-02 lin=4.426790e-05 psd=7.162624e-02   val=8.116274214228e-06
+   H=32701  rho=13/21  std=-3.068020e-01 lin=-2.200902e-04 psd=1.879826e-01   val=8.110253298607e-06
+smallest val(H): -1.412890e-01
+
+delta (mine)    = 2609081574210179922539/309485009821345068724781056
+delta (claimed) = 2609081574210179922539/309485009821345068724781056
+delta as float  = 8.430397245140603e-06
+EXACT MATCH     = True
+T (1 - delta/(1-2T/3)) = 3485284503741740570654534193819/2398508826115424282617053184000
+                       = 1.453104723148...  (truncated)
+total time 89.4s

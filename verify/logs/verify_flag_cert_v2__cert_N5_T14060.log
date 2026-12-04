@@ -1,0 +1,5 @@
+N = 5, T = 703/500 = 1.40600000, 34 graphs, 5 SOS blocks, 0 PSD multiplier blocks
+graph list: complete and irredundant (orbit count = 2^10)
+delta = max_H (*) = 27882918176210589741207/154742504910672534362390528
+      ~ 1.801891e-04
+CERTIFIED:  liminf h(n)/n >= T(1 - delta/(1-2T/3)) >= 35048931/25000000  (= 1.40195724)
