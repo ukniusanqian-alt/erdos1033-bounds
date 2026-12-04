@@ -1,0 +1,1 @@
+patterns tried: 23209 (random 11605, butterfly-extensions 11604); best T = 1.463885888 (mode 0, k=9); #below 1.46388: 0

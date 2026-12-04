@@ -1,0 +1,5 @@
+k = 7: 937 patterns with a triangle, 926 stored records, 11 missing
+k = 8: 12346 graphs, 11936 patterns with a triangle, 11756 stored records, 180 missing
+k = 7: 11 missing patterns re-run, 0 still without a feasible point; min value 1.4638858886; number below 1.463885: 0; below 1.46390: 1; below 1.46420: 11
+k = 8: 180 missing patterns re-run, 0 still without a feasible point; min value 1.4638858886; number below 1.463885: 0; below 1.46390: 6; below 1.46420: 180
+elapsed 113 s

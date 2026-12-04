@@ -1,0 +1,1 @@
+graphs on 8 vertices: 12346 time 15s
