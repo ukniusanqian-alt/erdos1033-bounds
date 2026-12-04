@@ -135,9 +135,10 @@ def main():
     # 2(sqrt3 - 1) > q  <=>  (q + 2)^2 < 12   for q > -2
     assert (gpt + 2) ** 2 < 12
     print('  2(sqrt(3) - 1)        = %.10f  (Erdos-Laskar construction); 7319648303/5000000000 is smaller' % (2 * (3 ** 0.5 - 1)))
-    lower = Fraction(145310472, 10 ** 8)
-    print('  y0 - 1.45310472                   = %.6f   (gap to the lower bound certified in this repository)' % float(lo - lower))
-    print('  1.45310472 - 21/16                = %.6f   (improvement over Fan 1988)' % float(lower - Fraction(21, 16)))
+    lower = Fraction(146185483, 10 ** 8)
+    print('  y0 - 1.46185483                   = %.6f   (gap to the lower bound certified in this repository, N = 8)' % float(lo - lower))
+    print('  117/80 - 1.46185483               = %.6f   (117/80: lower bound claimed by Eriksson, not verified here)' % float(Fraction(117, 80) - lower))
+    print('  1.46185483 - 21/16                = %.6f   (difference to Fan 1988)' % float(lower - Fraction(21, 16)))
 
 
 if __name__ == '__main__':

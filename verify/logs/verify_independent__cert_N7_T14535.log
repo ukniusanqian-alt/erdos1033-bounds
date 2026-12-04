@@ -47,10 +47,10 @@ certificate: certificates/cert_N7_T14535.json
   psd[5]: s=4 sigma'=63 tri=[0, 1, 3] is a triangle of sigma'; R=L*L^T rebuilt, exact PSD test passed
   psd[6]: s=4 sigma'=63 tri=[0, 2, 3] is a triangle of sigma'; R=L*L^T rebuilt, exact PSD test passed
   psd[7]: s=4 sigma'=63 tri=[1, 2, 3] is a triangle of sigma'; R=L*L^T rebuilt, exact PSD test passed
-N = 7, T = 2907/2000 = 1.453500, bits = 44   [structural checks done, 30.2s]
-regenerated 1044 graphs on 7 vertices; orbit count sum N!/|Aut| = 2^21 confirmed  [48.1s]
+N = 7, T = 2907/2000 = 1.453500, bits = 44   [structural checks done, 32.8s]
+regenerated 1044 graphs on 7 vertices; orbit count sum N!/|Aut| = 2^21 confirmed  [51.4s]
 certificate's graph list: 1044 entries, 1044 distinct classes, equal to my list as a set: True
-evaluated val(H) for all 1044 graphs  [89.4s]
+evaluated val(H) for all 1044 graphs  [90.9s]
 top values of val(H) (code, edges-density, val as float):
    H=0  rho=0  std=5.000084e-01 lin=0.000000e+00 psd=0.000000e+00   val=8.430397245141e-06
    H=63  rho=2/7  std=2.142939e-01 lin=0.000000e+00 psd=0.000000e+00   val=8.184923080269e-06
@@ -68,4 +68,4 @@ delta as float  = 8.430397245140603e-06
 EXACT MATCH     = True
 T (1 - delta/(1-2T/3)) = 3485284503741740570654534193819/2398508826115424282617053184000
                        = 1.453104723148...  (truncated)
-total time 89.4s
+total time 90.9s

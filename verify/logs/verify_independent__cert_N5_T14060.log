@@ -6,9 +6,9 @@ certificate: certificates/cert_N5_T14060.json
   std[4]: level=5 s=3 u=1 sigma=7  flags=8  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 3.149
   lin: 8 multipliers, all integers >= 0 (min 1830461902684, max 168648999909400; as reals 0.104 .. 9.587)
 N = 5, T = 703/500 = 1.406000, bits = 44   [structural checks done, 0.0s]
-regenerated 34 graphs on 5 vertices; orbit count sum N!/|Aut| = 2^10 confirmed  [0.2s]
+regenerated 34 graphs on 5 vertices; orbit count sum N!/|Aut| = 2^10 confirmed  [0.1s]
 certificate's graph list: 34 entries, 34 distinct classes, equal to my list as a set: True
-evaluated val(H) for all 34 graphs  [0.2s]
+evaluated val(H) for all 34 graphs  [0.1s]
 top values of val(H) (code, edges-density, val as float):
    H=0  rho=0  std=5.001802e-01 lin=0.000000e+00 psd=0.000000e+00   val=1.801891354435e-04
    H=126  rho=3/5  std=-9.981986e-02 lin=0.000000e+00 psd=0.000000e+00   val=1.801361482515e-04
@@ -26,4 +26,4 @@ delta as float  = 1.801891354434674e-04
 EXACT MATCH     = True
 T (1 - delta/(1-2T/3)) = 2549072918072562087213347022449/1818224432700402278758088704000
                        = 1.401957245886...  (truncated)
-total time 0.2s
+total time 0.1s

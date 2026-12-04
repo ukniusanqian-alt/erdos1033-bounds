@@ -1,0 +1,6 @@
+indep_check: N = 8, T = 73093/50000, 12346 graphs, 170 SOS blocks, 57 PSD multiplier blocks
+graph list: 12346 pairwise non-isomorphic graphs, orbit sizes add up to 2^28 -> complete
+delta = max_H (*) = 1899459732928712209/21156201843256010557358080
+      ~ 8.978264e-08   (attained by graph #11554)
+INDEPENDENT CHECK PASSED:  liminf h(n)/n >= T(1 - delta/(1-2T/3)) >= 1.46185483
+delta stored in the certificate file EQUALS the recomputed value

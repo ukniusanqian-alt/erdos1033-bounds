@@ -14,6 +14,7 @@
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{conjecture}[theorem]{Conjecture}
 \theoremstyle{definition}
@@ -36,6 +37,7 @@ user \texttt{ukniusanqian-alt}. No human mathematician has checked the arguments
 Section~\ref{sec:provenance}.}}
 \date{4 December 2026}
 
+\emergencystretch=2em
 \begin{document}
 \maketitle
 
@@ -44,24 +46,28 @@ Let $h(n)$ be the largest integer such that every graph on $n$ vertices with mor
 contains a triangle whose three vertex degrees sum to at least $h(n)$ (Bollob\'as--Erd\H{o}s;
 Erd\H{o}s Problem \#1033). We prove
 \[
-  \liminf_{n\to\infty}\frac{h(n)}{n}\;\ge\;1.45310472 .
+  \liminf_{n\to\infty}\frac{h(n)}{n}\;\ge\;1.46185483 .
 \]
 The proof has two parts: a density inequality for graphs in which every triangle has small degree
-sum, given by an explicit flag-algebra certificate on $7$-vertex graphs that is verified in exact
-rational arithmetic by three programs, and an elementary vertex-deletion lemma. Smaller certificates
-on $6$ and $5$ vertices give $1.43598431$ and $1.40195724$.
+sum, given by an explicit flag-algebra certificate on $8$-vertex graphs that is verified in exact
+arithmetic by two programs, and an elementary vertex-deletion lemma. Smaller certificates on $7$, $6$
+and $5$ vertices, each verified by four programs, give $1.45310472$, $1.43598431$ and $1.40195724$. An
+exact form of the $5$-vertex argument has been formalised in Lean~4: every graph on $n\ge2000$
+vertices with more than $n^2/4$ edges contains a triangle of degree sum at least $\frac75n$.
 
 This is not the strongest lower bound that has been claimed. The best bound in the peer-reviewed
 literature is Fan's $h(n)>\tfrac{21}{16}n$ (1988). A bound of about $1.4525\,n$ obtained with flag
 algebras was announced without proof on the forum of \texttt{erdosproblems.com} in August 2026. On
 2 December 2026, while this note was being written, L.~Eriksson made public a preprint and a
-repository claiming $h(n)\ge\frac{117}{80}n=1.4625\,n$ for large $n$, with exact certificates obtained
-by a variant of the flag-algebra method; if that claim is correct it supersedes the constant proved
-here. We have not verified it. We make no claim of priority; what this note offers is an independent
-argument, written out in full, whose certificates can be checked exactly within seconds. The upper
-bound, $1.46387722\ldots$, comes from a blow-up of the butterfly graph found and optimised on the same
-forum in June and July 2026; it is not changed here. The certificates, the proofs and this text were
-produced by an AI system, and no human mathematician has checked them.
+repository claiming $h(n)\ge\frac{117}{80}n=1.4625\,n$ for large $n$, with exact certificates checked
+outside a proof assistant, and $h(n)\ge\frac{663}{500}n$ with a proof in Lean. The first claim, if
+correct, supersedes the constant proved here; we have verified neither. To our knowledge $\frac75$ is
+the largest constant for which a lower bound has a complete proof in a proof assistant. We make no
+claim of priority; what this note offers is an independent argument, written out in full, whose
+certificates can be checked exactly. The upper bound, $1.46387722\ldots$, comes from a blow-up of the
+butterfly graph found and optimised on the same forum in June and July 2026; it is not changed here.
+The certificates, the proofs and this text were produced by an AI system, and no human mathematician
+has checked them.
 \end{abstract}
 
 \section{Introduction}
@@ -172,17 +178,19 @@ bound for $h(n)$ beyond Fan's, and we do not discuss them.
 \end{itemize}
 The arXiv searches found no paper on the problem.
 
-\subsection{Result}
+\subsection{Results}
 \begin{theorem}\label{thm:main}
 \[
  \liminf_{n\to\infty}\frac{h(n)}{n}\;\ge\;
- \frac{3485284503741740570654534193819}{2398508826115424282617053184000}
- \;=\;1.453104723148\ldots\;>\;1.45310472 .
+ \frac{73722941889096159013790543873777}{50431096143861515166102323200000}
+ \;=\;1.461854838110\ldots\;>\;1.46185483 .
 \]
 \end{theorem}
 The proof is in Section~\ref{sec:deletion}. It combines a density statement, Theorem~\ref{thm:A}, whose
-input is a finite certificate, with a vertex-deletion lemma, Lemma~\ref{lem:R}. We provide three
-certificates, on $N=5,6,7$ vertices; each gives a bound of the same form (Table~\ref{tab:results}).
+input is a finite certificate, with a vertex-deletion lemma, Lemma~\ref{lem:R}. We provide four
+certificates, on $N=5,6,7,8$ vertices; each gives a bound of the same form (Table~\ref{tab:results}).
+Theorem~\ref{thm:main} uses the $8$-vertex one. The amount of independent checking differs between the
+rows of the table: see Section~\ref{sec:verification}.
 
 \begin{table}[ht]
 \centering
@@ -193,31 +201,41 @@ $N$ & $T$ & $\delta$ (exact) & $\delta$ (approx.) & $T\bigl(1-\delta/(1-\tfrac23
 $5$ & $703/500$ & $27882918176210589741207\,/\,2^{87}$ & $1.801891\cdot10^{-4}$ & $1.401957245886\ldots$\\
 $6$ & $3593/2500$ & $5480006260860675792995\,/\,2^{87}$ & $3.541371\cdot10^{-5}$ & $1.435984317245\ldots$\\
 $7$ & $2907/2000$ & $2609081574210179922539\,/\,2^{88}$ & $8.430397\cdot10^{-6}$ & $1.453104723148\ldots$\\
+$8$ & $73093/50000$ & $1899459732928712209\,/\,(2^{79}\cdot35)$ & $8.978264\cdot10^{-8}$ & $1.461854838110\ldots$\\
 \bottomrule
 \end{tabular}
-\caption{The three certificates. $N$ is the number of vertices of the graphs in the certificate, $T$
+\caption{The four certificates. $N$ is the number of vertices of the graphs in the certificate, $T$
 the degree-sum threshold, $\delta$ the quantity of Definition~\ref{def:val}, and the last column the
 resulting lower bound for $\liminf h(n)/n$ (Corollary~\ref{cor:R}), truncated. All entries are printed
 by \texttt{verify\_all.py}.}
 \label{tab:results}
 \end{table}
 
+\begin{theorem}[formalised in Lean 4 \cite{LeanRepo}]\label{thm:lean}
+For every $n\ge2000$, every graph on $n$ vertices with more than $n^2/4$ edges contains a triangle of
+degree sum at least $\frac75n$; that is, $h(n)\ge\frac75n$ for all $n\ge2000$.
+\end{theorem}
+Theorem~\ref{thm:lean} is derived from the $5$-vertex certificate through an exact form of the density
+statement, Proposition~\ref{prop:exact}, which has no error term; see Corollary~\ref{cor:lean} and
+Section~\ref{sec:lean}. Its constant is slightly smaller than the limit value $1.40195724$ of the
+$5$-vertex row of Table~\ref{tab:results}; in exchange the statement holds for every $n\ge2000$.
+
 For comparison, the explicit graphs of Section~\ref{sec:upper} give
 \[
  \liminf_{n\to\infty} h(n)/n\le 385/263=1.4638783\ldots,
 \]
-and the note \cite{CvB} states $h(n)\le (y_0+o(1))n$.
-The gap between Theorem~\ref{thm:main} and $y_0$ is $0.01077$. The constant claimed in
-\cite{Eriksson} exceeds that of Theorem~\ref{thm:main} by $0.0094$ (Section~\ref{sec:relation}).
+and the note \cite{CvB} states $h(n)\le (y_0+o(1))n$. The gap between Theorem~\ref{thm:main} and $y_0$
+is $0.00202$. The constant claimed in \cite{Eriksson} exceeds that of Theorem~\ref{thm:main} by
+$6.5\cdot10^{-4}$ (Section~\ref{sec:relation}).
 
 \subsection{Relation to other lower bounds}\label{sec:relation}
 \paragraph{The announcement of August 2026.}
 The two comments of \emph{RealBelgian} quoted above announce lower bounds of about $1.45016$ and about
 $1.4525$ obtained with flag algebras. We found no proof, certificate, code or paper accompanying them:
 not in the thread, not on that user's forum page, and not through arXiv and GitHub searches (4 December
-2026). We therefore cannot compare methods in detail. The constant of Theorem~\ref{thm:main} is larger
-than the announced value by about $6\cdot10^{-4}$, the method is of the same kind, and it is quite
-possible that the announced computation is essentially the one presented here.
+2026). We therefore cannot compare methods in detail. Our $7$-vertex constant is larger than the announced
+value by about $6\cdot10^{-4}$, the method is of the same kind, and it is quite possible that the
+announced computation is essentially our $7$-vertex one.
 % OPERATOR: the working log of the search records that the 7-vertex semidefinite programme has optimum
 % zero up to about T = 1.4502 and gives about 1.4526 after the deletion lemma, both in floating point.
 % These values are close to the two announced numbers, which suggests the announcement came from a
@@ -226,8 +244,9 @@ possible that the announced computation is essentially the one presented here.
 
 \paragraph{The preprint of Eriksson.}
 The constants claimed in \cite{Eriksson} are larger than ours at the same number of vertices:
-$1.4555$ against $1.4360$ on $6$ vertices and $1.4625$ against $1.4531$ on $7$. \emph{If
-\cite{Eriksson} is correct, it supersedes Theorem~\ref{thm:main} as a lower bound for $h(n)$.} We
+$1.4555$ against $1.4360$ on $6$ vertices and $1.4625$ against $1.4531$ on $7$; our $8$-vertex
+constant, $1.46185$, is still below the $7$-vertex constant claimed there. \emph{If \cite{Eriksson} is
+correct, it supersedes Theorem~\ref{thm:main} as a lower bound for $h(n)$.} We
 have read the abstract, the README and the $7$-vertex part of the verification program of
 \cite{Eriksson}, but we have not run that program, checked its certificates, or examined the
 arguments that lead from the certificates to $h(n)$; we therefore express no opinion on its
@@ -242,6 +261,14 @@ Third, the passage to $h(n)$ is by the stability lemma quoted in Section~\ref{se
 vertex deletion. Using the edge hypothesis inside the certificate is a plausible reason for the larger
 constants.
 
+\paragraph{Formal proofs.}
+The abstract of \cite{Eriksson} reports a proof in Lean~4 of $h(n)\ge\frac{663}{500}n=1.326\,n$ for
+$n\ge42{,}000{,}000$; we have not checked it. Theorem~\ref{thm:lean}, $h(n)\ge\frac75n$ for
+$n\ge2000$, is proved in Lean~4 in \cite{LeanRepo}. To our knowledge $\frac75$ is the largest constant
+for which a lower bound for $h(n)$ has a complete proof in a proof assistant, while $\frac{117}{80}$
+\cite{Eriksson}, whose certificate is checked outside a proof assistant, is the largest constant
+claimed overall.
+
 \paragraph{The manuscript of Arun.}
 The constant $1.447$ claimed in \cite{Arun} from $6$-vertex graphs lies between our $6$-vertex and
 $7$-vertex constants. Its statement is of a different kind (a bound on the average degree sum of
@@ -250,10 +277,11 @@ triangles in graphs with many triangles). We have not verified it either.
 \paragraph{What this note adds.}
 We make no claim of priority for any lower bound. The work reported here was done independently of
 \cite{Eriksson,Arun} and was not public before they appeared. This note offers: a density statement
-(Theorem~\ref{thm:A}) for \emph{all} graphs in which every triangle has degree sum at most $Tn$,
-without an assumption on the number of edges; a complete proof with explicit error terms; an
-elementary deletion lemma converting it into a bound for $h(n)$; and certificates, the smallest of
-$5$\,kB, each checked by three programs that agree exactly.
+(Theorem~\ref{thm:A}, and its exact form Proposition~\ref{prop:exact}) for \emph{all} graphs in which
+every triangle has degree sum at most $Tn$, without an assumption on the number of edges; complete
+proofs; an elementary deletion lemma converting it into a bound for $h(n)$; certificates, the smallest
+of $5$\,kB, checked by several programs that agree exactly; and a formal proof of the bound
+$\frac75n$.
 
 \section{Certificates}\label{sec:cert}
 For a finite set $X$ let $(X)_s$ denote the set of injective maps $[s]=\{1,\dots,s\}\to X$.
@@ -473,15 +501,84 @@ $\varepsilon_d(n)\le\sum_j2\nrm{R_j}(\pos{T(N-3)-6}+3(3-T))/M$. Adding up yields
 $R_j$ is positive semidefinite, each $\lambda_F$ is nonnegative, each $t_j$ is a triangle of
 $\sigma'_j$, and $\delta$ is the maximum of $\val$ over \emph{all} $N$-vertex graphs. These are
 exactly the things the verification programs check (Section~\ref{sec:verification}).
-(ii) For the three certificates $T(N-3)<6$, so the first term of $\varepsilon_d$ vanishes; for the
-$5$-vertex certificate also $T(N-1)=5.624<6$, so $\varepsilon_c=0$.
-(iii) The constants in \eqref{eq:C0} are $n_0=10,18,19$ and $C_0\le143,\ 1526,\ 40816$ for
-$N=5,6,7$ (\path{verify/error_constants.py}). Since $C_0/n$ has to be compared with
+(ii) For the certificates with $N\le7$ we have $T(N-3)<6$, so the first term of $\varepsilon_d$
+vanishes; for the $5$-vertex certificate also $T(N-1)=5.624<6$, so $\varepsilon_c=0$. For $N=8$ both
+$T(N-1)-6$ and $T(N-3)-6$ are positive.
+(iii) The constants in \eqref{eq:C0} are $n_0=10,18,19,32$ and $C_0\le143,\ 1526,\ 40816,\ 52337$ for
+$N=5,6,7,8$ (\path{verify/error_constants.py}). Since $C_0/n$ has to be compared with
 $\delta<2\cdot10^{-4}$, inequality \eqref{eq:C0} is informative only for very large $n$; we use it only
-in the limit.
+in the limit. Proposition~\ref{prop:exact} below removes the error term altogether.
 (iv) The same proof works for blocks with $s_i+2u_i<N$, with $(A,B)$ a uniformly random ordered pair of
-disjoint $u_i$-subsets in the definition of $P_i(H)$. The three certificates do not contain such blocks.
+disjoint $u_i$-subsets in the definition of $P_i(H)$. The four certificates do not contain such blocks.
 \end{remark}
+
+\subsection{An exact form}\label{sec:exactform}
+The error terms of Theorem~\ref{thm:A} come from sampling \emph{distinct} vertices. They disappear if
+one sums over all maps $[N]\to V(G)$, injective or not. This observation was made in the course of
+the Lean formalisation \cite{LeanRepo}, where it is proved for the $5$-vertex certificate; the general
+statement has the same proof. The proof below was written for this note and, unlike that of
+Theorem~\ref{thm:A}, was not read by the referee instance (Section~\ref{sec:provenance}).
+
+\begin{proposition}[exact density statement]\label{prop:exact}
+Fix a certificate of order $N$ for $T$, with $\delta$ as in Definition~\ref{def:val}. Let $G$ be a
+graph on $n\ge1$ vertices in which every triangle $\{x,y,z\}$ satisfies $d(x)+d(y)+d(z)\le Tn$. Then
+\[
+ e(G)\ \le\ \Bigl(\frac14+\frac\delta2\Bigr)n^2 .
+\]
+\end{proposition}
+\begin{proof}
+For a graph $H$ on the vertex set $[N]$ write $H[[s]]$ for the subgraph induced on $\{1,\dots,s\}$,
+and define the \emph{labelled weight}
+\begin{multline*}
+ w(H)=\mathbf 1\{12\in E(H)\}-\frac12+\sum_{i\in I}\mathbf 1\{H[[s_i]]=\sigma_i\}\,Q_i[a_i,b_i]
+ +\mathbf 1\{H[[3]]=\tau\}\,\lambda_{F}\,\bigl(T-k\bigr)\\
+ +\sum_{j\in J}\mathbf 1\{H[[N-3]]=\sigma'_j\}\,R_j[a'_j,b'_j]\,\bigl(T-k_j\bigr),
+\end{multline*}
+where everything is read off $H$ with the identity labelling: $a_i=\flag_H(\mathrm{id};\{s_i+1,\dots,s_i+u_i\})$
+and $b_i=\flag_H(\mathrm{id};\{s_i+u_i+1,\dots,N\})$; $F=\flag_H(\mathrm{id};\{4,\dots,N-1\})$ and $k$ is
+the number of neighbours of the vertex $N$ among $1,2,3$; $a'_j=\flag_H(\mathrm{id};\{N-2\})$,
+$b'_j=\flag_H(\mathrm{id};\{N-1\})$ and $k_j$ is the number of neighbours of $N$ in $t_j$. For a
+permutation $\pi$ of $[N]$ let $H^\pi$ be the graph on $[N]$ in which $i\sim j$ exactly when
+$\pi(i)\sim\pi(j)$ in $H$. A uniformly random $\pi$ induces the uniformly random objects of
+Definition~\ref{def:val}, so
+\begin{equation}\label{eq:sym}
+ \val(H)=\frac1{N!}\sum_{\pi}w(H^\pi).
+\end{equation}
+Now let $V=V(G)$ and, for an arbitrary map $\varphi\colon[N]\to V$, let $H_\varphi$ be the graph on
+$[N]$ in which $i\sim j$ exactly when $\varphi(i)\varphi(j)\in E(G)$; in particular $i\not\sim j$ when
+$\varphi(i)=\varphi(j)$. The same notation $H_\theta$ is used for tuples $\theta$ of any length. Each
+$H_\varphi$ is a graph on $N$ vertices, so $\val(H_\varphi)\le\delta$.
+Since $(H_\varphi)^\pi=H_{\varphi\circ\pi}$ and $\varphi\mapsto\varphi\circ\pi$ permutes the $n^N$ maps,
+\eqref{eq:sym} gives
+\begin{equation}\label{eq:allmaps}
+ \sum_{\varphi}w(H_\varphi)=\sum_\varphi\val(H_\varphi)\ \le\ \delta\,n^N .
+\end{equation}
+We evaluate the left-hand side term by term, writing $\varphi=(v_1,\dots,v_N)\in V^N$.
+\begin{itemize}
+\item \emph{Edge term.} $\sum_\varphi(\mathbf 1\{v_1v_2\in E(G)\}-\frac12)=n^{N-2}\bigl(2e(G)-\frac{n^2}2\bigr)$.
+\item \emph{Sum-of-squares terms.} Fix $i$ and $\theta=(v_1,\dots,v_{s_i})$ with $H_\theta=\sigma_i$.
+For $x\in V^{u_i}$ let $f(x)\in\mathcal F^{\sigma_i}_{u_i}$ be the flag of $H_{(\theta,x)}$, and let
+$c[a]$ be the number of $x$ with $f(x)=a$. The sum of $Q_i[f(x),f(y)]$ over all pairs
+$(x,y)\in V^{u_i}\times V^{u_i}$ equals $c^{\mathsf T}Q_ic\ge0$.
+\item \emph{Linear multipliers.} If $v_1,v_2,v_3$ are pairwise adjacent they form a triangle of $G$,
+and for fixed $v_1,\dots,v_{N-1}$ the sum over $v_N\in V$ of $T-k$ equals
+$Tn-d(v_1)-d(v_2)-d(v_3)$, because every neighbour of $v_i$ is counted once; this is nonnegative
+by the hypothesis on $G$. As $\lambda_F\ge0$, this term is nonnegative.
+\item \emph{Positive semidefinite multipliers.} Fix $j$ and $\theta=(v_1,\dots,v_{N-3})$ with
+$H_\theta=\sigma'_j$; then $\theta(t_j)$ is a triangle of $G$. With $f(x)$ the flag of
+$H_{(\theta,x)}$ for $x\in V$ and $c[a]$ the number of $x$ with $f(x)=a$, the sum of
+$R_j[f(x),f(y)](T-k_j(z))$ over $(x,y,z)\in V^3$ equals
+$(c^{\mathsf T}R_jc)\bigl(Tn-\sum_{i\in t_j}d(\theta(i))\bigr)$, which is nonnegative because $R_j$ is
+positive semidefinite and by the hypothesis on $G$.
+\end{itemize}
+Hence the left-hand side of \eqref{eq:allmaps} is at least $n^{N-2}(2e(G)-\frac{n^2}2)$, and the claim
+follows.
+\end{proof}
+
+Compared with Theorem~\ref{thm:A}, no vertices have to be excluded, so the correction ``$-6$'' in
+steps (c) and (d) and the error terms $\varepsilon_b,\varepsilon_c,\varepsilon_d$ do not arise.
+Proposition~\ref{prop:exact} gives $\rho(G)\le(\frac12+\delta)\frac{n}{n-1}$, which is stronger than
+\eqref{eq:C0}.
 
 \section{From densities to \texorpdfstring{$h(n)$}{h(n)}: the vertex-deletion lemma}\label{sec:deletion}
 
@@ -557,13 +654,13 @@ $s_0$ decrease to $\delta/(1-\frac23T)$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-The $7$-vertex file in \path{certificates/} contains a certificate of order $7$ for
-$T=\frac{2907}{2000}$ in the sense of Definition~\ref{def:cert}, and for this certificate
+The $8$-vertex file in \path{certificates/} contains a certificate of order $8$ for
+$T=\frac{73093}{50000}$ in the sense of Definition~\ref{def:cert}, and for this certificate
 \[
- \delta=2609081574210179922539/2^{88}
+ \delta=\frac{1899459732928712209}{2^{79}\cdot35}
 \]
-(Section~\ref{sec:verification}). Here $1-\frac23T=\frac{31}{1000}>\delta$, and
-Corollary~\ref{cor:R} gives $\liminf h(n)/n\ge\frac{2907}{2000}\bigl(1-\frac{1000}{31}\delta\bigr)$,
+(Section~\ref{sec:verification}). Here $1-\frac23T=\frac{1907}{75000}>\delta$, and
+Corollary~\ref{cor:R} gives $\liminf h(n)/n\ge\frac{73093}{50000}\bigl(1-\frac{75000}{1907}\delta\bigr)$,
 which is the fraction in the statement.
 \end{proof}
 
@@ -571,16 +668,59 @@ which is the fraction in the statement.
 Lemma~\ref{lem:R} is what allows $\delta>0$. Requiring $\delta\le 0$ would give the bound $T$ itself,
 but then the positive semidefinite matrices found numerically would have to be rounded so that
 \emph{every} $\val(H)$ is nonpositive. Accepting a small positive $\delta$ avoids this, at the cost of
-the factor $1-\delta/(1-\frac23T)$, which is $1-2.72\cdot10^{-4}$ for the $7$-vertex certificate.
+the factor $1-\delta/(1-\frac23T)$, which is $1-2.72\cdot10^{-4}$ for the $7$-vertex certificate and
+$1-3.5\cdot10^{-6}$ for the $8$-vertex one.
 \end{remark}
+
+\subsection{Explicit thresholds and the formal proof}\label{sec:lean}
+With Proposition~\ref{prop:exact} in place of Theorem~\ref{thm:A}, hypothesis \eqref{eq:D} of
+Lemma~\ref{lem:R} holds with $C=0$ and $n_0=1$, and \eqref{eq:n1} becomes an explicit and small
+threshold.
+
+\begin{corollary}\label{cor:lean}
+Every graph on $n\ge1557$ vertices with more than $n^2/4$ edges contains a triangle of degree sum
+greater than $\frac{175047}{125000}\,n=1.400376\,n$. In particular $h(n)\ge\frac75n$ for $n\ge1557$.
+\end{corollary}
+\begin{proof}
+For the $5$-vertex certificate $T=\frac{703}{500}$ and $\delta<\frac1{5000}$
+(Table~\ref{tab:results}). By Proposition~\ref{prop:exact}, \eqref{eq:D} holds with $\delta$ replaced
+by $\frac1{5000}$, $C=0$ and $n_0=1$. Take $\eta=\frac3{100}<\frac12-\frac T3=\frac{47}{1500}$ and
+$s_0=\frac1{250}>\frac{1/5000}{2\eta}=\frac1{300}$. Then $s_0\eta-\frac1{10000}=\frac1{50000}$ and
+$\eta+\frac{s_0}4=\frac{31}{1000}$, so the maximum in \eqref{eq:n1} is $1550$, and \eqref{eq:n1}
+reads $\frac{249}{250}n>1550$, that is $n\ge1557$. Lemma~\ref{lem:R} gives a triangle of degree sum
+greater than $T(1-s_0)n=\frac{703}{500}\cdot\frac{249}{250}\,n$.
+\end{proof}
+
+Theorem~\ref{thm:lean} is this statement for $n\ge2000$. It has been formalised in Lean~4 with Mathlib
+\cite{LeanRepo}; the formal statement is
+\begin{quote}\ttfamily\small
+theorem Erdos1033.erdos\_1033.variants.seven\_fifths\\
+\hspace*{2em}(n : $\mathbb N$) (hn : 2000 $\le$ n)\\
+\hspace*{2em}(G : SimpleGraph (Fin n)) [DecidableRel G.Adj]\\
+\hspace*{2em}(hG : n \textasciicircum{} 2 < 4 * G.edgeFinset.card) :\\
+\hspace*{2em}$\exists$ t, G.IsNClique 3 t $\land$ 7 * n $\le$ 5 * $\sum$ v $\in$ t, G.degree v
+\end{quote}
+The formal proof follows the route just described, with the same parameters
+($T=\frac{703}{500}$, the bound $e\le(\frac14+\frac1{10000})m^2$, $\eta=\frac3{100}$,
+$s_0=\frac1{250}$): the certificate inequality is checked for all $2^{10}$ labelled graphs on five
+vertices by kernel evaluation, the density statement is Proposition~\ref{prop:exact} for $N=5$, and
+the deletion argument is that of Lemma~\ref{lem:R}, with Mantel's theorem proved in the same
+development. According to the repository, the proof uses no \texttt{native\_decide} and the theorem
+depends only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; we
+confirmed the list of axioms by loading the compiled development (commit \texttt{abba900d}) with
+Lean~4.35.0, without rebuilding it. The result is registered as PALOMAR-2026-12-04-000048, and the
+statement has been submitted to the Formal Conjectures repository \cite{FC} (pull request 9250, open
+on 4 December 2026). The formalisation covers only the $5$-vertex certificate;
+Theorem~\ref{thm:main} is not formalised.
 
 \section{The certificate files and their verification}\label{sec:verification}
 
 \subsection{Contents of the files}
-Each of the three files in \path{certificates/} is a JSON object with the fields
-\texttt{version} ($=2$), \texttt{N}, \texttt{T} (numerator and denominator), \texttt{bits} ($=44$),
-\texttt{graphs}, \texttt{std}, \texttt{lin}, \texttt{psd} and \texttt{delta}. Vertices and labels are
-numbered from $0$ in the files.
+Each of the four files in \path{certificates/} is a JSON object with the fields
+\texttt{version} ($=2$), \texttt{N}, \texttt{T} (numerator and denominator), \texttt{bits},
+\texttt{graphs}, \texttt{std}, \texttt{lin}, \texttt{psd} and \texttt{delta}. The scaling exponent
+$\beta=\texttt{bits}$ is $44$ for $N\le7$ and $40$ for $N=8$. Vertices and labels are numbered from $0$
+in the files.
 \begin{itemize}
 \item \emph{Encoding of graphs.} The \emph{code} of a graph on an ordered tuple $(v_0,\dots,v_{m-1})$
 is the integer whose bit number $r$ is $1$ exactly when the $r$-th pair is an edge, the pairs
@@ -590,23 +730,25 @@ The canonical code of a flag $(\theta;A)$ is the minimum, over the orderings of 
 the tuple $(\theta(0),\dots,\theta(s-1),A)$. The flags in $\mathcal F^{\sigma}_{u}$ are listed in
 increasing order of canonical code, and this order indexes rows, columns and the list \texttt{lin}.
 \item \texttt{graphs}: one graph from every isomorphism class of graphs on $N$ vertices
-($34$, $156$, $1044$ graphs for $N=5,6,7$), each as $N$ adjacency bit masks.
+($34$, $156$, $1044$, $12346$ graphs for $N=5,6,7,8$), each as $N$ adjacency bit masks.
 \item \texttt{std}: the blocks (C1). Each entry gives $s$, $u$, the code of $\sigma_i$ and an integer
-matrix $L_i$ (square in these files), and $Q_i=L_iL_i^{\mathsf T}/2^{88}$. The types are one
+matrix $L_i$ (square in these files), and $Q_i=L_iL_i^{\mathsf T}/2^{2\beta}$. The types are one
 representative of every isomorphism class of graphs on $s$ vertices, for $s\equiv N\pmod 2$,
 $s\le N-2$.
-\item \texttt{lin}: integers $\ell_F\ge0$, and $\lambda_F=\ell_F/2^{44}$ in (C2).
+\item \texttt{lin}: integers $\ell_F\ge0$, and $\lambda_F=\ell_F/2^{\beta}$ in (C2).
 \item \texttt{psd}: the blocks (C3). Each entry gives the code of $\sigma'_j$, the triple $t_j$ and an
-integer matrix $L$, and $R_j=LL^{\mathsf T}/2^{88}$. The pairs $(\sigma'_j,t_j)$ are: none for $N=5$;
-the triangle with its unique triangle for $N=6$; and, for $N=7$, the eight pairs formed by a graph on
-four vertices containing a triangle (triangle plus isolated vertex, triangle plus pendant edge, $K_4$
-minus an edge, $K_4$) and a triangle in it.
+integer matrix $L$, and $R_j=LL^{\mathsf T}/2^{2\beta}$. The pairs $(\sigma'_j,t_j)$ are: none for
+$N=5$; the triangle with its unique triangle for $N=6$; for $N=7$, the eight pairs formed by a graph
+on four vertices containing a triangle (triangle plus isolated vertex, triangle plus pendant edge,
+$K_4$ minus an edge, $K_4$) and a triangle in it; and for $N=8$, the $57$ pairs formed by one of the
+$20$ graphs on five vertices that contain a triangle and a triangle in it.
 \item \texttt{delta}: the value of $\delta$ claimed by the producer; the programs recompute it.
 \end{itemize}
 Table~\ref{tab:sizes} lists the sizes.
 
 \begin{table}[ht]
 \centering
+\small
 \begin{tabular}{@{}cccccr@{}}
 \toprule
 $N$ & graphs & blocks (C1): number $\times$ (size $s$; matrix order) & $\lambda_F$ & blocks (C3) & file size\\
@@ -614,9 +756,10 @@ $N$ & graphs & blocks (C1): number $\times$ (size $s$; matrix order) & $\lambda_
 $5$ & $34$ & $1\times(1;6)$,\ $4\times(3;8)$ & $8$ & $0$ & $5$ kB\\
 $6$ & $156$ & $1\times(0;4)$,\ $2\times(2;20)$,\ $11\times(4;16)$ & $72$ & $1$ (order $8$) & $52$ kB\\
 $7$ & $1044$ & $1\times(1;20)$,\ $4\times(3;72)$,\ $34\times(5;32)$ & $816$ & $8$ (order $16$) & $791$ kB\\
+$8$ & $12346$ & $1\times(0;11)$,\ $2\times(2;120)$,\ $11\times(4;272)$,\ $156\times(6;64)$ & $13192$ & $57$ (order $32$) & $18.5$ MB\\
 \bottomrule
 \end{tabular}
-\caption{Sizes of the three certificates.}
+\caption{Sizes of the four certificates.}
 \label{tab:sizes}
 \end{table}
 
@@ -626,44 +769,62 @@ construction; the $\lambda_F$ are nonnegative by inspection; and the triangles $
 against the codes of the $\sigma'_j$. No equation has to hold: $\delta$ is \emph{defined} as the
 maximum of the rational numbers $\val(H)$ over the finitely many $H$, and it is computed with integer
 and rational arithmetic only. There is no floating-point step and no numerical tolerance anywhere in
-the verification. In all three certificates the maximum is attained by the empty graph, which is why
-the denominators of $\delta$ are powers of two; for the $7$-vertex certificate the second largest
+the verification. In the certificates with $N\le7$ the maximum is attained by the empty graph, which is
+why the denominators of $\delta$ are powers of two; for the $7$-vertex certificate the second largest
 value of $\val$ is $8.185\cdot10^{-6}$, against $\delta=8.430\cdot10^{-6}$ (these values are printed
-by \path{verify/verify_independent.py}).
+by \path{verify/verify_independent.py}). For $N=8$ the denominator of $\delta$ is $2^{79}\cdot35$, so
+the maximum is attained by another graph.
 
-\subsection{The three programs}
-The directory \path{verify/} contains three checkers, all using only the Python standard library.
+\subsection{The programs, and which of them checked which certificate}
+The directory \path{verify/} contains four checkers.
 \begin{itemize}
-\item \path{verify_flag_cert.py} and \path{verify_flag_cert_v2.py} were written by the instance that
-produced the certificates. Both check that the list \texttt{graphs} is complete and irredundant, by
-verifying that the entries are pairwise non-isomorphic and that
-$\sum_HN!/|\mathrm{Aut}(H)|=2^{\binom N2}$; they then compute $\val(H)$ for every $H$ by enumerating all
-$\theta$, $(A,B)$, $(R,w)$ and $(w_1,w_2,w)$. The second program organises the enumeration per graph and
-is faster.
-\item \path{verify_independent.py} was written by a separate referee instance from the mathematical
-definitions and the file layout, without reading the code of the other two. It generates its own
-list of all graphs on $N$ vertices (extension vertex by vertex, canonical form by brute force over all
-$N!$ orderings, completeness by the same orbit count), uses the list in the certificate only for a
-comparison, rejects files with unexpected fields, confirms positive semidefiniteness of every
-$LL^{\mathsf T}$ a second time by exact symmetric elimination, and evaluates $\val(H)$ literally from
-Definition~\ref{def:val}.
+\item \path{verify_flag_cert.py} and \path{verify_flag_cert_v2.py} (Python standard library only) were
+written by the instance that produced the certificates for $N\le7$. Both check that the list
+\texttt{graphs} is complete and irredundant, by verifying that the entries are pairwise non-isomorphic
+and that $\sum_HN!/|\mathrm{Aut}(H)|=2^{\binom N2}$; they then compute $\val(H)$ for every $H$ by
+enumerating all $\theta$, $(A,B)$, $(R,w)$ and $(w_1,w_2,w)$. The second program organises the
+enumeration per graph and is faster.
+\item \path{verify_independent.py} (standard library only) was written by a separate referee
+instance from the mathematical definitions and the file layout, without reading the code of the
+other two. It generates its own list of all graphs on $N$ vertices (extension vertex by vertex,
+canonical form by brute force over all $N!$ orderings, completeness by the same orbit count), uses
+the list in the certificate only for a comparison, rejects files with unexpected fields, confirms
+positive semidefiniteness of every $LL^{\mathsf T}$ a second time by exact symmetric elimination, and
+evaluates $\val(H)$ literally from Definition~\ref{def:val}.
+\item \path{indep_check.py} was written for the $8$-vertex computation, by the instance that ran
+it; according to its header it was written independently of \path{verify_flag_cert_v2.py} and of the
+program that built the semidefinite programme. It expresses every probability of
+Definition~\ref{def:val} as a probability over a uniformly random ordering of the $N$ vertices,
+enumerates all $N!$ orderings of every graph with NumPy (64-bit integer arrays), groups equal
+outcomes, and combines the counts with the certificate data in exact integer and rational
+arithmetic. It needs NumPy; no floating-point number enters $\delta$.
 \end{itemize}
-The command \texttt{python3 verify\_all.py} runs the three programs on the three certificates and
-compares the outputs. All nine runs return the values of $\delta$ in Table~\ref{tab:results} as
-identical fractions. On the machine used to prepare this repository (shared with another computation
-at the time) the fastest program needed $0.1$\,s, $0.3$\,s and $5$\,s for $N=5,6,7$ and the complete
-run $97$\,s, on 4 December 2026; under heavier load on 24 November 2026 the complete run took
-$215$\,s.
+The amount of checking is therefore not the same for all rows of Table~\ref{tab:results}.
+\begin{itemize}
+\item $N=5,6,7$: all four programs were run, and all return the same $\delta$ as identical fractions.
+\item $N=8$: only \path{verify_flag_cert_v2.py} and \path{indep_check.py} were run; they return the
+same fraction. The other two programs enumerate all $N!$ orderings in pure Python (and the referee's
+program regenerates all $12346$ graphs by brute force), which is too slow for $N=8$; they have not
+been run on the $8$-vertex certificate. In particular \emph{the referee's program has not checked the
+$8$-vertex certificate}. The link between the two groups is that \path{indep_check.py} and
+\path{verify_flag_cert_v2.py} agree with the referee's program on the three smaller certificates.
+\end{itemize}
+The command \texttt{python3 verify\_all.py} performs all these runs ($14$ in total) and compares the
+outputs. On the machine used to prepare this repository, which was shared with another computation, the
+complete run of 4 December 2026 took $336$\,s with at most five processes: $172$\,s and $62$\,s for
+the two programs on the $8$-vertex certificate (four processes each) and $91$\,s for the referee's
+program on the $7$-vertex one. The fastest program needs $0.1$\,s, $0.2$\,s and $6$\,s for $N=5,6,7$.
 
 \subsection{How the certificates were found}
 This subsection is not needed for the proof. For fixed $N$ and $T$ consider the semidefinite programme
 with one variable $y_H\ge0$ for every $N$-vertex graph: maximise $\sum_Hy_H(\rho(H)-\frac12)$ subject
 to $\sum_Hy_H=1$, $\sum_Hy_HP_i(H)\succeq0$, $\sum_Hy_Hc_F(H)\ge0$ and $\sum_Hy_HC_j(H)\succeq0$. Its
 dual variables are matrices $Q_i,R_j$ and numbers $\lambda_F$ as in Definition~\ref{def:cert}. The
-programme was solved in floating point (Clarabel, called through CVXPY); the dual matrices were
-factorised through their eigendecomposition and the factors and the $\lambda_F$ rounded to integer
-multiples of $2^{-44}$. The value of $T$ was chosen on a grid so as to make
-$T(1-\delta/(1-\frac23T))$ large. The search code is not part of the repository; the validity of a
+programme was solved in floating point (Clarabel, called through CVXPY, for $N\le7$; CSDP for $N=8$);
+the dual matrices were factorised through their eigendecomposition and the factors and the
+$\lambda_F$ rounded to integer multiples of $2^{-\beta}$. The value of $T$ was chosen by a search so
+as to make $T(1-\delta/(1-\frac23T))$ large; for $N=8$ only a few values of $T$ were tried, so the
+$8$-vertex constant is not claimed to be the best obtainable from this formulation. The search code is not part of the repository; the validity of a
 certificate does not depend on how it was obtained.
 
 \section{The upper-bound side}\label{sec:upper}
@@ -782,45 +943,59 @@ $\displaystyle\lim_{n\to\infty}\frac{h(n)}{n}=y_0=1.4638772269\ldots$
 \end{conjecture}
 That $y_0$ may be the correct constant was suggested in the forum thread by \emph{rickyc} (27 July and
 1 August 2026). The evidence available to us is the search just described and the sequence of lower
-bounds $1.4020$, $1.4360$, $1.4531$ for $N=5,6,7$ in Table~\ref{tab:results}. Neither is strong: the
-search covers only blow-ups with few parts, and three values do not determine a limit. It is not
+bounds $1.4020$, $1.4360$, $1.4531$, $1.4619$ for $N=5,6,7,8$ in Table~\ref{tab:results}, together
+with the still larger constants claimed in \cite{Eriksson}. Neither is strong: the search covers only
+blow-ups with few parts, and a few values do not determine a limit. It is not
 known to us whether $\lim h(n)/n$ exists.
 
 \section{Provenance and limitations}\label{sec:provenance}
 \begin{itemize}
-\item \emph{Who produced this.} The certificate search, the proofs of Theorem~\ref{thm:A} and
-Lemma~\ref{lem:R}, the verification programs and this note were produced by Claude Fable~5.2
-(Anthropic) running in Claude Code, operated by the GitHub user \texttt{ukniusanqian-alt}. Several
-instances were involved: one produced the certificates, the two proofs and two of the checkers; a
-separate referee instance wrote the third checker and reviewed the proofs; a third wrote this note,
-assembled the repository, and added the driver and summary scripts, \path{butterfly_optimum.py},
-\path{error_constants.py} and the supplementary run \path{fill_missing.py}.
-\item \emph{What was checked, and by whom.} The exact value of $\delta$ for each certificate was
-computed by three programs: two written by the producing instance and one written independently, from
-the mathematical definitions, by the referee instance. All three give the same $\delta$ as exact
-fractions. The two proofs were read line by line by the referee instance, which found them correct and
-asked for presentational corrections that are incorporated above: the bound in step~(b) is stated as
+\item \emph{Who produced this.} The certificate searches, the proofs of Theorem~\ref{thm:A} and
+Lemma~\ref{lem:R}, the verification programs, the Lean formalisation and this note were produced by
+Claude Fable~5.2 (Anthropic) running in Claude Code. The operator is the GitHub user
+\texttt{ukniusanqian-alt}. Several instances were involved. One produced the certificates for
+$N\le7$, the two proofs and two of the checkers. A separate referee instance wrote a third checker
+and reviewed the two proofs. Another ran the $8$-vertex computation and wrote the fourth checker,
+and another produced the Lean formalisation \cite{LeanRepo}. One wrote this note, assembled the
+repository and added the driver, the summary scripts, the scripts for the butterfly constant and for
+the error constants, and the supplementary search run.
+\item \emph{What was checked, and by whom.} For $N=5,6,7$ the exact value of $\delta$ was computed by
+four programs, among them one written independently, from the mathematical definitions, by the
+referee instance; all give the same $\delta$ as exact fractions. For $N=8$ it was computed by two
+programs, \path{verify_flag_cert_v2.py} and \path{indep_check.py}, which agree; neither is the
+referee's (Section~\ref{sec:verification}). The proofs of Theorem~\ref{thm:A} and Lemma~\ref{lem:R}
+were read line by line by the referee instance, which found them correct and asked for
+presentational corrections that are incorporated above: the bound in step~(b) is stated as
 $\nrm Q(1-q)/q$, since the constant $2u^2/(n-s)$ is valid only for $n\ge s+2u^2$; the error term of
 step~(d) is explicit; Lemma~\ref{lem:R} states the conditions $m>1/(4\eta)$ and $m\ge n_0$ through
-\eqref{eq:n1}; the multipliers $\lambda_F$ are integers divided by $2^{44}$, not integers; and the
-exact values of $\delta$ have denominators $2^{87}$, $2^{87}$, $2^{88}$.
-\item \emph{What was not checked.} No human mathematician has checked the argument. The three
-programs are all written in Python, by instances of the same model, and were run on the same machine;
-a checker in another language would remove this common dependency. The result is not formalised in a
-proof assistant; a Lean formalisation of the $5$-vertex certificate is in progress.
+\eqref{eq:n1}; the multipliers $\lambda_F$ are integers divided by a power of two, not integers; and
+the exact values of $\delta$ for $N=5,6,7$ have denominators $2^{87}$, $2^{87}$, $2^{88}$.
+Theorem~\ref{thm:lean} is checked by the Lean kernel \cite{LeanRepo}.
+\item \emph{What was not checked.} No human mathematician has checked the arguments. The referee
+instance reviewed the material for $N\le7$ only: it has not seen the $8$-vertex certificate, on which
+Theorem~\ref{thm:main} rests, nor the proof of Proposition~\ref{prop:exact} written for this note
+(whose case $N=5$, with the $5$-vertex certificate, is the density theorem of the Lean
+formalisation). The checkers are all written in Python, by instances of the same model, and were run
+on the same machine; a checker in another language would remove this common dependency. Only the
+bound $\frac75n$ is formalised in a proof assistant; Theorem~\ref{thm:main} is not.
 \item \emph{What is not new, and what is stronger elsewhere.} The upper-bound side is unchanged from
 prior work \cite{EL,GPT,CvB}. A lower bound of about $1.4525$ by the same kind of method was announced
-in August 2026, and a stronger bound, $1.4625$, was claimed with certificates on 2 December 2026
-\cite{Eriksson}; we have not verified that claim (Section~\ref{sec:relation}).
-Conjecture~\ref{conj} was suggested earlier in the forum thread.
-\item \emph{Limits of the result.} Theorem~\ref{thm:main} is asymptotic; the explicit finite version
-obtainable from \eqref{eq:C0} and \eqref{eq:n1} is very weak. A computation on $8$-vertex graphs is in
-progress; no result from it is used or claimed here. The numerical search of
+in August 2026, and a stronger bound than ours, $1.4625$, was claimed with certificates on
+2 December 2026 \cite{Eriksson}; we have not verified that claim, nor the Lean proof of
+$\frac{663}{500}n$ reported there (Section~\ref{sec:relation}). Conjecture~\ref{conj} was suggested
+earlier in the forum thread.
+\item \emph{Limits of the result.} Theorem~\ref{thm:main} is asymptotic. Explicit thresholds follow
+from Proposition~\ref{prop:exact} and \eqref{eq:n1}, but we have worked them out only for the
+$5$-vertex certificate (Corollary~\ref{cor:lean}). The $8$-vertex search was still running when this
+note was written and tried only a few values of $T$. We have not carried out the computation in the
+stronger formulation that uses the edge hypothesis inside the certificate. The numerical search of
 Section~\ref{sec:upper} is evidence only.
 \item \emph{Sources.} The historical statements of Section~\ref{sec:history} were checked on
 24 November 2026 and again on 4 December 2026. Read in full: the problem page \cite{EP1033}, the
 forum thread \cite{Forum}, the texts \cite{GPT} and \cite{CvB}, and the paper \cite{BN}. Read in
-part (abstract, README, parts of the verification code; nothing executed): \cite{Eriksson,Arun}. Checked only through abstracts, reviews or
+part (abstract, README, parts of the verification code; nothing executed): \cite{Eriksson,Arun}.
+Read in full, and its compiled form loaded to print the axioms: the Lean development \cite{LeanRepo}.
+Checked only through abstracts, reviews or
 bibliographic records (zbMATH Open, Crossref): \cite{Edwards,EL,Er82,Er93,Fan,Faudree,Mantel,Razborov}.
 Not seen at all: \cite{BE}.
 \end{itemize}
@@ -883,6 +1058,14 @@ accessed 2026-12-04. Not peer reviewed.
 \bibitem{GPT} Shared ChatGPT conversation linked from the comment of the user \emph{rickyc} of
 27 June 2026 in \cite{Forum}, \url{https://chatgpt.com/s/t_6a3ffd54a17c8191958834d4f0ac7f0e},
 accessed 2026-11-24.
+
+\bibitem{LeanRepo} \texttt{ukniusanqian-alt} (with Claude Fable~5.2), Erd\H{o}s Problem 1033: a lower
+bound of $7/5$, Lean~4 formalisation, \url{https://github.com/ukniusanqian-alt/erdos1033-lower-lean},
+commit \texttt{abba900d9e1e45e0423faaaca823772704543bd2}, 4 December 2026; registered as
+PALOMAR-2026-12-04-000048,
+\url{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000048}; statement submitted to
+\cite{FC} as pull request 9250,
+\url{https://github.com/google-deepmind/formal-conjectures/pull/9250}.
 
 \bibitem{Mantel} W.~Mantel, Vraagstuk XXVIII, \emph{Wiskundige Opgaven} \textbf{10} (1907), 60--61.
 

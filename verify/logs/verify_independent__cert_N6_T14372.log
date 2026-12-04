@@ -15,10 +15,10 @@ certificate: certificates/cert_N6_T14372.json
   std[13]: level=6 s=4 u=1 sigma=63  flags=16  Q=L*L^T rebuilt, exact PSD test passed, max|Q|/2^88 = 6.313
   lin: 72 multipliers, all integers >= 0 (min 2604072423, max 167152576527556; as reals 0.000148 .. 9.502)
   psd[0]: s=3 sigma'=7 tri=[0, 1, 2] is a triangle of sigma'; R=L*L^T rebuilt, exact PSD test passed
-N = 6, T = 3593/2500 = 1.437200, bits = 44   [structural checks done, 0.2s]
-regenerated 156 graphs on 6 vertices; orbit count sum N!/|Aut| = 2^15 confirmed  [0.6s]
+N = 6, T = 3593/2500 = 1.437200, bits = 44   [structural checks done, 0.1s]
+regenerated 156 graphs on 6 vertices; orbit count sum N!/|Aut| = 2^15 confirmed  [0.5s]
 certificate's graph list: 156 entries, 156 distinct classes, equal to my list as a set: True
-evaluated val(H) for all 156 graphs  [0.9s]
+evaluated val(H) for all 156 graphs  [0.8s]
 top values of val(H) (code, edges-density, val as float):
    H=0  rho=0  std=5.000354e-01 lin=0.000000e+00 psd=0.000000e+00   val=3.541371043479e-05
    H=510  rho=8/15  std=-3.329804e-02 lin=0.000000e+00 psd=0.000000e+00   val=3.529156519459e-05
@@ -36,4 +36,4 @@ delta as float  = 3.541371043479032e-05
 EXACT MATCH     = True
 T (1 - delta/(1-2T/3)) = 43608282764129007887946496427039/30368216588719484868619141120000
                        = 1.435984317245...  (truncated)
-total time 0.9s
+total time 0.8s

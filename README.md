@@ -4,22 +4,33 @@ Let `h(n)` be the largest `h` such that every graph on `n` vertices with more th
 a triangle whose three vertex degrees sum to at least `h` (Bollobás–Erdős;
 [Erdős Problem #1033](https://www.erdosproblems.com/1033)).
 
-**Claim.** `liminf h(n)/n ≥ 1.45310472`.
+**Claims.**
 
-The proof is a flag-algebra inequality on 7-vertex graphs, given as a certificate with integer data
-that is checked in exact rational arithmetic, together with an elementary vertex-deletion lemma.
+1. `liminf h(n)/n ≥ 1.46185483`, from an 8-vertex flag-algebra certificate with integer data that is
+   checked in exact arithmetic, together with an elementary vertex-deletion lemma. Smaller
+   certificates on 7, 6 and 5 vertices give `1.45310472`, `1.43598431` and `1.40195724`.
+2. `h(n) ≥ (7/5) n` for every `n ≥ 2000`. This is proved in Lean 4 / Mathlib in a separate repository,
+   [ukniusanqian-alt/erdos1033-lower-lean](https://github.com/ukniusanqian-alt/erdos1033-lower-lean)
+   (commit `abba900d9e1e45e0423faaaca823772704543bd2`), from the 5-vertex certificate of this
+   repository.
+
 The full argument is in [`note/erdos1033.pdf`](note/erdos1033.pdf) (source: `note/erdos1033.tex`).
 
 **This is not the strongest lower bound that has been claimed.** On 2 December 2026, while this
 repository was being prepared, L. Eriksson made public a
 [preprint](https://airr.science/papers/ARR-2026-4T0M5SNG8C9DWSBK/) and a
 [repository](https://github.com/lluiseriksson/erdos-1033-triangle-degree-sum) claiming
-`h(n) ≥ (117/80) n = 1.4625 n` for large `n`, with exact certificates. If that claim is correct, it
-supersedes the constant proved here. We have not verified it. See the next section.
+`h(n) ≥ (117/80) n = 1.4625 n` for large `n`, with exact certificates checked outside a proof
+assistant, and `h(n) ≥ (663/500) n` for `n ≥ 4.2·10⁷` with a proof in Lean. If the first claim is
+correct, it supersedes claim 1 (our constant is smaller by `6.5·10⁻⁴`). We have verified neither.
+To our knowledge `7/5` is the largest constant with a complete proof in a proof assistant, and
+`117/80` is the largest constant claimed overall. We claim no priority.
 
-**Status.** The certificates, the proofs, the checkers and the note were produced by an AI system
-(Claude Fable 5.2, Anthropic, running in Claude Code, operated by the GitHub user `ukniusanqian-alt`).
-No human mathematician has checked the argument. See [Provenance and limitations](#provenance-and-limitations).
+**Status.** The certificates, the proofs, the checkers, the Lean formalisation and the note were
+produced by an AI system (Claude Fable 5.2, Anthropic, running in Claude Code, operated by the GitHub
+user `ukniusanqian-alt`). No human mathematician has checked the arguments. The amount of checking
+differs between the certificates: see [which program checked what](#what-the-programs-check) and
+[Provenance and limitations](#provenance-and-limitations).
 
 ## What is and is not claimed
 
@@ -29,21 +40,26 @@ No human mathematician has checked the argument. See [Provenance and limitations
 | lower bound, announced | `~1.45016`, then `~1.4525` | forum user RealBelgian, 1 and 7 August 2026 | no proof or certificate found |
 | lower bound, claimed elsewhere (7 vertices) | `117/80 = 1.4625` | L. Eriksson, preprint and repository, 2 December 2026 | certificates public; not peer reviewed; **not verified by us** |
 | lower bound, claimed elsewhere (6 vertices) | `2911/2000 = 1.4555` | same | same |
+| lower bound, claimed elsewhere (Lean) | `663/500 = 1.326` for `n ≥ 4.2·10⁷` | same | reported as proved in Lean; **not verified by us** |
 | lower bound, claimed elsewhere (6 vertices) | `1447/1000 = 1.447` | R. Arun, [repository](https://github.com/rohanarun/erdos-1033-triangle-degree), 4 December 2026 | certificate public; not peer reviewed; **not verified by us** |
-| **lower bound, this repository (7 vertices)** | **`1.45310472`** | `certificates/cert_N7_T14535.json` | checked by three programs; no human check |
+| **lower bound, this repository (8 vertices)** | **`1.46185483`** | `certificates/cert_N8_T146186.json` | checked by two programs (not by the referee's); no human check |
+| lower bound, this repository (7 vertices) | `1.45310472` | `certificates/cert_N7_T14535.json` | checked by four programs, one of them the referee's; no human check |
 | lower bound, this repository (6 vertices) | `1.43598431` | `certificates/cert_N6_T14372.json` | same |
 | lower bound, this repository (5 vertices) | `1.40195724` | `certificates/cert_N5_T14060.json` | same |
+| **lower bound, formal proof** | **`7/5` for `n ≥ 2000`** | [erdos1033-lower-lean](https://github.com/ukniusanqian-alt/erdos1033-lower-lean) | checked by the Lean kernel; registered as [PALOMAR-2026-12-04-000048](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000048); statement submitted to Formal Conjectures ([PR 9250](https://github.com/google-deepmind/formal-conjectures/pull/9250), open) |
 | upper bound, explicit instance checked here | `385/263 = 1.4638783…` (for `n = 3682t`) | `constructions/` | integer check and Lean |
 | upper bound, prior work | `1.4638772269…` | butterfly blow-up: forum user rickyc with GPT-5.5 Pro (27 June 2026), optimised by Wouter CvB (27 July 2026) | proof sketch |
 | older upper bound | `2(√3 − 1) = 1.4641016…` | Erdős–Laskar 1985 | published |
 
 * **We make no claim of priority, and our constant is not the largest claimed.** The constants in
   Eriksson's preprint are larger than ours at the same number of vertices (`1.4555` against `1.4360`
-  on 6 vertices, `1.4625` against `1.4531` on 7). From reading its README and verifier (we did not run
-  it), its certificates also use the hypothesis "more than `n²/4` edges" inside the flag computation
-  and conclude that the triangle density tends to zero, after which a stability lemma gives the
-  bound; our Theorem A uses only the degree-sum hypothesis and bounds the edge density. We express no
-  opinion on the correctness of that preprint or of Arun's manuscript.
+  on 6 vertices, `1.4625` against `1.4531` on 7), and our 8-vertex constant is still below his
+  7-vertex one. From reading its README and verifier (we did not run it), its certificates also use
+  the hypothesis "more than `n²/4` edges" inside the flag computation and conclude that the triangle
+  density tends to zero, after which a stability lemma gives the bound; our density theorem uses only
+  the degree-sum hypothesis and bounds the edge density. We express no opinion on the correctness of
+  that preprint or of Arun's manuscript. We have not carried out our computation in that stronger
+  formulation.
 * **Earlier announcement.** On the
   [forum thread of the problem](https://www.erdosproblems.com/forum/thread/1033) the user RealBelgian
   wrote on 1 August 2026: "I have improved Fan's lower bound using flag algebra (to ~1.45016). […] A
@@ -52,83 +68,123 @@ No human mathematician has checked the argument. See [Provenance and limitations
   announcements (thread and user page read on 24 November and 4 December 2026; arXiv and GitHub
   searched on 4 December 2026).
 * **What this repository offers** is an independent argument written out in full (a density theorem
-  for all graphs whose triangles have small degree sum, plus a deletion lemma), with explicit error
-  terms, and certificates that three programs check exactly. The work was done independently of the
-  two December repositories and was not public before them.
+  for all graphs whose triangles have small degree sum, in a version with explicit error terms and in
+  an exact version without error term, plus a deletion lemma), certificates that several programs
+  check exactly, and the source of the formally proved bound `7n/5`. The work was done independently
+  of the two December repositories.
 * **The upper bound is not changed.** The explicit graph family in `constructions/` is an integer
   instance of the known butterfly construction.
 * The statement that the true constant is `1.4638772269…` is a **conjecture**; it was suggested on the
   forum by rickyc. The pattern search in `constructions/search/` is numerical evidence, not proof.
 
-## The three certificates
+## The four certificates
 
-| N | T | δ (exact) | δ | certified `liminf h(n)/n ≥ T(1 − δ/(1 − 2T/3))` |
-|---|---|---|---|---|
-| 5 | 703/500 | 27882918176210589741207 / 2^87 | 1.801891e-04 | 1.401957245886… |
-| 6 | 3593/2500 | 5480006260860675792995 / 2^87 | 3.541371e-05 | 1.435984317245… |
-| 7 | 2907/2000 | 2609081574210179922539 / 2^88 | 8.430397e-06 | 1.453104723148… |
+| N | T | δ (exact) | δ | certified `liminf h(n)/n ≥ T(1 − δ/(1 − 2T/3))` | checked by |
+|---|---|---|---|---|---|
+| 5 | 703/500 | 27882918176210589741207 / 2^87 | 1.801891e-04 | 1.401957245886… | 4 programs |
+| 6 | 3593/2500 | 5480006260860675792995 / 2^87 | 3.541371e-05 | 1.435984317245… | 4 programs |
+| 7 | 2907/2000 | 2609081574210179922539 / 2^88 | 8.430397e-06 | 1.453104723148… | 4 programs |
+| 8 | 73093/50000 | 1899459732928712209 / (2^79·35) | 8.978264e-08 | 1.461854838110… | 2 programs |
 
-For N = 7 the bound is exactly
-`3485284503741740570654534193819 / 2398508826115424282617053184000`.
+For N = 8 the bound is exactly
+`73722941889096159013790543873777 / 50431096143861515166102323200000`.
 
 `δ` is defined in Definition 2.3 of the note: it is the maximum, over all graphs `H` on `N` vertices,
 of an explicit rational number `val(H)` built from the certificate. Theorem A of the note (Section 3)
 says that a graph in which every triangle has degree sum at most `T·n` has edge density at most
-`1/2 + δ + O(1/n)`; Lemma R (Section 4) converts this into the bound in the last column.
+`1/2 + δ + O(1/n)`; Proposition 3.3 gives the exact form `e(G) ≤ (1/4 + δ/2) n²`; Lemma R (Section 4)
+converts either into the bound in the last column. The 8-vertex search tried only a few values of
+`T` and was still running when this was written, so `1.46185483` is not claimed to be the best
+constant obtainable from this formulation on 8 vertices.
+
+## The formal proof of `7n/5`
+
+```lean
+theorem Erdos1033.erdos_1033.variants.seven_fifths (n : ℕ) (hn : 2000 ≤ n)
+    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (hG : n ^ 2 < 4 * G.edgeFinset.card) :
+    ∃ t, G.IsNClique 3 t ∧ 7 * n ≤ 5 * ∑ v ∈ t, G.degree v
+```
+
+The Lean development is in
+[ukniusanqian-alt/erdos1033-lower-lean](https://github.com/ukniusanqian-alt/erdos1033-lower-lean)
+(Lean 4.35.0, Mathlib v4.35.0), not in this repository. It uses `certificates/cert_N5_T14060.json`
+(`T = 703/500`), checks the certificate inequality for all 1024 labelled graphs on five vertices by
+kernel evaluation (no `native_decide`), proves the density statement by summing over **all** maps
+from a 5-element set to the vertex set, injective or not, which makes the inequality exact
+(`e ≤ (1/4 + 1/10000) m²`, no error term, no "−6" correction), and concludes with the vertex-deletion
+argument (`η = 3/100`, `s₀ = 1/250`) and Mantel's theorem. The main theorem depends only on the axioms
+`propext`, `Classical.choice`, `Quot.sound`; we confirmed this list by loading the compiled
+development with Lean 4.35.0 (without rebuilding it). The mathematics is Proposition 3.3 and
+Corollary 4.4 of the note; by the note's Lemma R the statement already holds for `n ≥ 1557`. Only the
+5-vertex bound is formalised; claim 1 is not.
 
 ## Verify it yourself
 
-Requirements: Python ≥ 3.8, standard library only. No floating point is used in the checks.
+Requirements: Python ≥ 3.8. Everything needs only the standard library, except `verify/indep_check.py`
+(one of the two checkers that can handle the 8-vertex certificate), which needs NumPy. No
+floating-point number enters any `δ`.
 
-### Quick check (about 6 seconds, one core)
+### Quick check of the certificates on 5, 6, 7 vertices (about 7 seconds, one core, standard library)
 
 ```
-$ python3 verify_all.py --quick
+$ python3 verify_all.py --quick --skip-n8
 Python 3.15.0
-running verify_flag_cert_v2.py on 3 certificates
-  verify_flag_cert_v2.py     cert_N5_T14060.json    delta = 27882918176210589741207/2^87   [0.0 s]
-  verify_flag_cert_v2.py     cert_N6_T14372.json    delta = 5480006260860675792995/2^87   [0.2 s]
-  verify_flag_cert_v2.py     cert_N7_T14535.json    delta = 2609081574210179922539/2^88   [5.4 s]
+3 runs on 3 certificates
+  verify_flag_cert_v2.py     cert_N5_T14060.json    delta = 27882918176210589741207/2^87         [0.0 s]
+  verify_flag_cert_v2.py     cert_N6_T14372.json    delta = 5480006260860675792995/2^87          [0.1 s]
+  verify_flag_cert_v2.py     cert_N7_T14535.json    delta = 2609081574210179922539/2^88          [6.3 s]
 
-N   T          delta (exact)                      delta         T(1 - delta/(1 - 2T/3)), truncated
-5   703/500    27882918176210589741207/2^87       1.801891e-04  1.401957245886
-6   3593/2500  5480006260860675792995/2^87        3.541371e-05  1.435984317245
-7   2907/2000  2609081574210179922539/2^88        8.430397e-06  1.453104723148
+N  T            delta (exact)                          delta         certified bound  programs
+5  703/500      27882918176210589741207/2^87           1.801891e-04  1.401957245886   1
+6  3593/2500    5480006260860675792995/2^87            3.541371e-05  1.435984317245   1
+7  2907/2000    2609081574210179922539/2^88            8.430397e-06  1.453104723148   1
 
-ALL CHECKS PASSED: 3 runs, 1 program(s) agree exactly on every delta, and each delta equals the
-value stored in its certificate.  Total wall-clock time 5.6 s.
+ALL CHECKS PASSED: 3 runs; for every certificate all programs that ran agree exactly on delta,
+and delta equals the value stored in the certificate.  "certified bound" is
+T(1 - delta/(1 - 2T/3)), truncated.  Total wall-clock time 6.5 s.
 ```
 
-### Full check (all three programs on all three certificates; under two minutes here)
+### Full check (every feasible program on every certificate, including 8 vertices)
 
 ```
 $ python3 verify_all.py
 Python 3.15.0
-running verify_flag_cert_v2.py, verify_flag_cert.py, verify_independent.py on 3 certificates
-  verify_flag_cert_v2.py     cert_N5_T14060.json    delta = 27882918176210589741207/2^87   [0.1 s]
-  verify_flag_cert.py        cert_N5_T14060.json    delta = 27882918176210589741207/2^87   [0.1 s]
-  verify_independent.py      cert_N5_T14060.json    delta = 27882918176210589741207/2^87   [0.3 s]
-  verify_flag_cert_v2.py     cert_N6_T14372.json    delta = 5480006260860675792995/2^87   [0.3 s]
-  verify_flag_cert.py        cert_N6_T14372.json    delta = 5480006260860675792995/2^87   [0.9 s]
-  verify_independent.py      cert_N6_T14372.json    delta = 5480006260860675792995/2^87   [1.0 s]
-  verify_flag_cert_v2.py     cert_N7_T14535.json    delta = 2609081574210179922539/2^88   [5.2 s]
-  verify_independent.py      cert_N7_T14535.json    delta = 2609081574210179922539/2^88   [89.4 s]
-  verify_flag_cert.py        cert_N7_T14535.json    delta = 2609081574210179922539/2^88   [97.1 s]
+numpy 2.5.5 found: indep_check.py will be run
+14 runs on 4 certificates
+  verify_flag_cert_v2.py     cert_N5_T14060.json    delta = 27882918176210589741207/2^87         [0.0 s]
+  verify_flag_cert.py        cert_N5_T14060.json    delta = 27882918176210589741207/2^87         [0.0 s]
+  verify_independent.py      cert_N5_T14060.json    delta = 27882918176210589741207/2^87         [0.1 s]
+  indep_check.py             cert_N5_T14060.json    delta = 27882918176210589741207/2^87         [0.1 s]
+  verify_flag_cert_v2.py     cert_N6_T14372.json    delta = 5480006260860675792995/2^87          [0.2 s]
+  verify_flag_cert.py        cert_N6_T14372.json    delta = 5480006260860675792995/2^87          [0.6 s]
+  verify_independent.py      cert_N6_T14372.json    delta = 5480006260860675792995/2^87          [0.8 s]
+  indep_check.py             cert_N6_T14372.json    delta = 5480006260860675792995/2^87          [0.2 s]
+  verify_flag_cert_v2.py     cert_N7_T14535.json    delta = 2609081574210179922539/2^88          [6.4 s]
+  verify_independent.py      cert_N7_T14535.json    delta = 2609081574210179922539/2^88          [91.0 s]
+  indep_check.py             cert_N7_T14535.json    delta = 2609081574210179922539/2^88          [2.3 s]
+  verify_flag_cert_v2.py     cert_N8_T146186.json   delta = 1899459732928712209/(2^79*35)        [172.0 s]
+  indep_check.py             cert_N8_T146186.json   delta = 1899459732928712209/(2^79*35)        [61.7 s]
+  verify_flag_cert.py        cert_N7_T14535.json    delta = 2609081574210179922539/2^88          [335.4 s]
 
-N   T          delta (exact)                      delta         T(1 - delta/(1 - 2T/3)), truncated
-5   703/500    27882918176210589741207/2^87       1.801891e-04  1.401957245886
-6   3593/2500  5480006260860675792995/2^87        3.541371e-05  1.435984317245
-7   2907/2000  2609081574210179922539/2^88        8.430397e-06  1.453104723148
+N  T            delta (exact)                          delta         certified bound  programs
+5  703/500      27882918176210589741207/2^87           1.801891e-04  1.401957245886   4
+6  3593/2500    5480006260860675792995/2^87            3.541371e-05  1.435984317245   4
+7  2907/2000    2609081574210179922539/2^88            8.430397e-06  1.453104723148   4
+8  73093/50000  1899459732928712209/(2^79*35)          8.978264e-08  1.461854838110   2
 
-ALL CHECKS PASSED: 9 runs, 3 program(s) agree exactly on every delta, and each delta equals the
-value stored in its certificate.  Total wall-clock time 97.1 s.
+ALL CHECKS PASSED: 14 runs; for every certificate all programs that ran agree exactly on delta,
+and delta equals the value stored in the certificate.  "certified bound" is
+T(1 - delta/(1 - 2T/3)), truncated.  Total wall-clock time 335.5 s.
 ```
 
 Both transcripts are real output of 4 December 2026 from the machine on which this repository was
 prepared (an Apple Silicon Mac that was running another computation at the same time; the full check
-uses at most five processes). An earlier full run on the same machine under heavier load, on
-24 November 2026, took 215 s. The raw output of each of the nine runs is in `verify/logs/`. The 5-
-and 6-vertex certificates can be checked by all three programs in under five seconds in total.
+uses at most five processes). The full check was run with an interpreter that has NumPy; without
+NumPy `indep_check.py` is skipped and the 8-vertex certificate is checked by
+`verify_flag_cert_v2.py` alone. The raw output of each of the fourteen runs is in `verify/logs/`.
+Other modes: `python3 verify_all.py --skip-n8` (the nine standard-library runs on 5, 6, 7 vertices;
+116 s here on the same day) and `python3 verify_all.py --quick` (`verify_flag_cert_v2.py` on all four
+certificates; the 8-vertex one takes about three minutes with four processes).
 
 Each program can also be run on its own:
 
@@ -136,6 +192,8 @@ Each program can also be run on its own:
 python3 verify/verify_flag_cert_v2.py certificates/cert_N7_T14535.json
 python3 verify/verify_flag_cert.py    certificates/cert_N7_T14535.json
 python3 verify/verify_independent.py  certificates/cert_N7_T14535.json --nproc 4
+python3 verify/verify_flag_cert_v2.py certificates/cert_N8_T146186.json 4
+python3 verify/indep_check.py         certificates/cert_N8_T146186.json 4     # needs NumPy
 ```
 
 ### What the programs check
@@ -147,30 +205,39 @@ A certificate is valid input for Theorem A if (1) every matrix `Q`, `R` is posit
 inspection, and (4) by enumerating, for every `H`, all the embeddings and vertex subsets in the
 definition of `val(H)` with integer and rational arithmetic.
 
-| program | written by | graph list | notes |
-|---|---|---|---|
-| `verify/verify_flag_cert.py` | the instance that produced the certificates | list in the file, checked complete by orbit counting | its docstring contains the first version of the proofs; the note supersedes it |
-| `verify/verify_flag_cert_v2.py` | same instance | same | per-graph organisation, fastest |
-| `verify/verify_independent.py` | a separate referee instance, from the definitions, without reading the other two | regenerated from scratch; the list in the file is only compared | also tests positive semidefiniteness by exact elimination and rejects unknown fields |
+| program | written by | graph list | run on | notes |
+|---|---|---|---|---|
+| `verify/verify_flag_cert.py` | the instance that produced the certificates for N ≤ 7 | list in the file, checked complete by orbit counting | N = 5, 6, 7 | standard library; its docstring contains the first version of the proofs; the note supersedes it |
+| `verify/verify_flag_cert_v2.py` | same instance | same | N = 5, 6, 7, 8 | standard library; per-graph organisation |
+| `verify/verify_independent.py` | a separate referee instance, from the definitions, without reading the other two | regenerated from scratch; the list in the file is only compared | N = 5, 6, 7 | standard library; also tests positive semidefiniteness by exact elimination and rejects unknown fields |
+| `verify/indep_check.py` | the instance that ran the 8-vertex computation; per its header, written independently of `verify_flag_cert_v2.py` and of the program that built the SDP | list in the file, checked complete by orbit counting | N = 5, 6, 7, 8 | needs NumPy (used to enumerate and count all `N!` orderings with 64-bit integers); the sums are exact integers and fractions |
+
+**The 8-vertex certificate has been checked by two programs only, `verify_flag_cert_v2.py` and
+`indep_check.py`, and not by the referee's program.** The other two programs enumerate all `N!`
+orderings in pure Python and are too slow for N = 8; they were not run on it. What links the two
+groups is that all four programs return identical fractions on the 5-, 6- and 7-vertex certificates.
 
 `verify_all.py` (written when the repository was assembled) only runs these programs, compares the
 fractions they print with each other and with the `delta` field of the certificate, and evaluates
-`T(1 − δ/(1 − 2T/3))` exactly. The three checkers are byte-for-byte copies of the files that were
-refereed; their SHA-256 digests and those of the certificates are:
+`T(1 − δ/(1 − 2T/3))` exactly. The four checkers are byte-for-byte copies of the original files
+(the first three are the files that were refereed); their SHA-256 digests and those of the
+certificates are:
 
 ```
 5763194f888a8bc9445943394d5f65c1dc658c17fa6c8bda268fa2355969f1cb  certificates/cert_N5_T14060.json
 41ad7f9d78835b8d36b1c218bee50ad0e4564c0d52422003ac6f0f9a23fa81d0  certificates/cert_N6_T14372.json
 9a0c2a3c381f5feaa097ce2254ebe63920000bd1db0930aca0fd80ced9dd54cb  certificates/cert_N7_T14535.json
+9612cb92ce01f3fdc56f030c66630a08a12176d7b6e378309fffd23b4d8d2928  certificates/cert_N8_T146186.json
 747340cc67c5f6dd33396da7f9d8d2534ba6e661c666e5082f293ad9620cd701  verify/verify_flag_cert.py
 eafa6d2a0dd61f413c3c291d1ab514b71e0304ea0d839dd7e74008903c6df27d  verify/verify_flag_cert_v2.py
 4584b13ddbf0fcaba0dd3bfaeec7c56e0b297080f555bae5152cfaf49239639d  verify/verify_independent.py
+921dd15cf1ee252243e05ec2ba0fc791b57d761dba56025abf1465597009e157  verify/indep_check.py
 ```
 
 Two remarks on the docstring of `verify/verify_flag_cert.py`, which is kept unchanged: it calls the
-multipliers `lam_F` "integers" (they are the integers in the file divided by `2^44`), and its step (b)
-states the error term with a constant that is valid only for `n ≥ s + 2u²`. Both points were raised by
-the referee and are corrected in the note.
+multipliers `lam_F` "integers" (they are the integers in the file divided by `2^bits`), and its step
+(b) states the error term with a constant that is valid only for `n ≥ s + 2u²`. Both points were
+raised by the referee and are corrected in the note.
 
 ### Certificate file format
 
@@ -181,11 +248,11 @@ Each file in `certificates/` is one JSON object.
 | `version` | `2` |
 | `N` | number of vertices of the graphs |
 | `T` | `[numerator, denominator]` of the degree-sum threshold |
-| `bits` | `44`; matrices are scaled by `2^(2·bits)`, multipliers by `2^bits` |
+| `bits` | `44` for N ≤ 7, `40` for N = 8; matrices are scaled by `2^(2·bits)`, multipliers by `2^bits` |
 | `graphs` | one graph per isomorphism class on `N` vertices, each as `N` adjacency bit masks (bit `j` of entry `i` is set iff `i ~ j`) |
-| `std` | sum-of-squares blocks `{level, s, u, sigma, L}`: type `sigma` on `s` labelled vertices, flags with `u` unlabelled vertices, `s + 2u = level = N`, and `Q = L·Lᵀ / 2^88` |
-| `lin` | nonnegative integers; `λ_F = lin[F] / 2^44` for the flags `F` with the triangle as type and `N − 4` unlabelled vertices |
-| `psd` | multiplier blocks `{s, sigma, tri, L}`: type `sigma` on `s = N − 3` labelled vertices, `tri` a triangle of it, flags with one unlabelled vertex, `R = L·Lᵀ / 2^88` |
+| `std` | sum-of-squares blocks `{level, s, u, sigma, L}`: type `sigma` on `s` labelled vertices, flags with `u` unlabelled vertices, `s + 2u = level = N`, and `Q = L·Lᵀ / 2^(2·bits)` |
+| `lin` | nonnegative integers; `λ_F = lin[F] / 2^bits` for the flags `F` with the triangle as type and `N − 4` unlabelled vertices |
+| `psd` | multiplier blocks `{s, sigma, tri, L}`: type `sigma` on `s = N − 3` labelled vertices, `tri` a triangle of it, flags with one unlabelled vertex, `R = L·Lᵀ / 2^(2·bits)` |
 | `delta` | `[numerator, denominator]` claimed by the producer (recomputed by the checkers) |
 
 Conventions: vertices and labels are numbered from 0. The *code* of a graph on an ordered tuple
@@ -199,9 +266,9 @@ order of canonical code, and this indexes the rows and columns of `L·Lᵀ` and 
 
 ```
 note/erdos1033.tex, erdos1033.pdf   the mathematical note
-certificates/                       the three certificates (JSON)
-verify/                             three exact checkers, their logs, error_constants.py
-verify_all.py                       runs all checkers on all certificates
+certificates/                       the four certificates (JSON; the 8-vertex one is 18.5 MB)
+verify/                             four exact checkers, their logs, error_constants.py
+verify_all.py                       runs the checkers on the certificates
 constructions/
   verify_upper_3682.py              exact check of the explicit graph family n = 3682 t
   Erdos1033Better.lean              Lean 4 / Mathlib proof for the same family
@@ -253,8 +320,9 @@ comparison of constants (all comparisons below are exact rational or integer com
   385/263 - y0                      = 1.100e-06   (explicit instance verify_upper_3682.py / Erdos1033Better.lean)
   7319648303/5000000000 = 1.4639296606  (first butterfly-type construction, forum post of 27 June 2026)
   2(sqrt(3) - 1)        = 1.4641016151  (Erdos-Laskar construction); 7319648303/5000000000 is smaller
-  y0 - 1.45310472                   = 0.010773   (gap to the lower bound certified in this repository)
-  1.45310472 - 21/16                = 0.140605   (improvement over Fan 1988)
+  y0 - 1.46185483                   = 0.002022   (gap to the lower bound certified in this repository, N = 8)
+  117/80 - 1.46185483               = 0.000645   (117/80: lower bound claimed by Eriksson, not verified here)
+  1.46185483 - 21/16                = 0.149355   (difference to Fan 1988)
 ```
 
 This confirms the numerical value of the constant and that the closed formulas of
@@ -311,21 +379,30 @@ python3 families.py ; python3 rand9.py 600 4       # structured families; time-b
 
 ## Provenance and limitations
 
-* The certificate search, the proofs of Theorem A and Lemma R, the checkers and the note were produced
-  by Claude Fable 5.2 (Anthropic) running in Claude Code, operated by the GitHub user
-  `ukniusanqian-alt`.
-* The exact value of `δ` for each certificate was computed by three programs: two written by the
-  instance that produced the certificates, and one written independently, from the mathematical
-  definitions, by a separate referee instance. All three give the same `δ` as exact fractions.
-* The two proofs were read line by line by that referee instance. Its presentational corrections are
-  incorporated in the note (Section 7 lists them).
-* **No human mathematician has checked the argument.**
-* The result is not formalised in a proof assistant. A Lean formalisation of the 5-vertex certificate
-  is in progress. (The Lean file in `constructions/` concerns only the upper-bound construction.)
-* A computation on 8-vertex graphs is in progress; no result from it is used or claimed here.
+* The certificate searches, the proofs of Theorem A and Lemma R, the checkers, the Lean formalisation
+  and the note were produced by Claude Fable 5.2 (Anthropic) running in Claude Code, operated by the
+  GitHub user `ukniusanqian-alt`. Several instances were involved (Section 7 of the note).
+* For the certificates on 5, 6 and 7 vertices the exact value of `δ` was computed by four programs:
+  two written by the instance that produced those certificates, one written independently, from the
+  mathematical definitions, by a separate referee instance, and one written for the 8-vertex
+  computation. All give the same `δ` as exact fractions.
+* For the 8-vertex certificate, on which the headline constant rests, `δ` was computed by two
+  programs (`verify_flag_cert_v2.py` and `indep_check.py`), which agree. The referee instance has not
+  seen this certificate, and its program has not been run on it.
+* The proofs of Theorem A and Lemma R were read line by line by the referee instance. Its
+  presentational corrections are incorporated in the note (Section 7 lists them). The proof of the
+  exact form (Proposition 3.3) was written later and was not read by the referee instance; its case
+  `N = 5` is the density theorem of the Lean formalisation.
+* **No human mathematician has checked the arguments.**
+* The bound `7n/5` for `n ≥ 2000` is formalised in Lean 4 (separate repository, see above) and
+  checked by the Lean kernel. The headline bound `1.46185483` is not formalised. (The Lean file in
+  `constructions/` concerns only the upper-bound construction.)
+* The 8-vertex search tried only a few values of `T` and was still running when this was written. We
+  have not carried out the computation in the stronger formulation that uses the edge hypothesis
+  inside the certificate.
 * A stronger lower bound (`1.4625`) was claimed elsewhere on 2 December 2026; we have not verified
   it (see above).
-* The three checkers are all Python programs written by instances of the same model.
+* The checkers are all Python programs written by instances of the same model.
 * The upper-bound side is unchanged from prior work; the pattern search is numerical evidence only.
 * Attribution and bibliographic data were checked against the sources on 24 November 2026 and again
   on 4 December 2026; what could be read only as an abstract or bibliographic record is listed in
