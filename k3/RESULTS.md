@@ -121,7 +121,7 @@ well (edge density `1/2`, positive triangle density, no triangle of degree sum a
 constant graphon on `d ∪ e` it contains every finite graph as an induced pattern with positive density, and every
 triangle-rooted flag occurs with positive density around triangles that have the slack `c* − 1.3968 > 0`.
 
-**(b) Consequence.** Let a certificate of the kind of Section 1 of `PROOF.md` (any `N`) satisfy `val_{c*}(H) ≤ 0`
+**(b) Consequence.** Let a certificate of the kind of Section 2 of `PROOF.md` (any `N`) satisfy `val_{c*}(H) ≤ 0`
 for all `H`. Carry out the averaging of the proof of Theorem 1 with `N` independent random points of `W₁` in place
 of a uniformly random map into a finite graph (the computation is the same). The average of `val_{c*}` is then a
 sum of three kinds of terms: the sums of squares, which are `≥ 0`; the terms carrying the factor `c* − D(θ)` for a
@@ -135,7 +135,7 @@ triangle `θ`, which are `≥ 0` because no triangle of `W₁` has degree sum ab
   family in (a).
 
 In particular a certificate at `c*` cannot contain a positive multiple of the basic term
-`E[1{π₀π₁π₂ triangle}(c − k)]`. An earlier version of `PROOF.md` (Section 5, "numerical evidence on tightness")
+`E[1{π₀π₁π₂ triangle}(c − k)]`. An earlier version of `PROOF.md` (Section 7, "numerical evidence on tightness")
 proposed to look for exactly such a certificate over `ℚ(c*)`; that proposal was mistaken and the paragraph has
 been rewritten. By compactness of the normalised multipliers: if `c_N = c*` for some `N` (notation of Appendix B of
 `PROOF.md`), then a nonzero certificate with `val_{c*}(H) = 0` for all `H` exists, supported on the faces just
