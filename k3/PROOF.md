@@ -270,32 +270,35 @@ the logs of the runs are in `RESULTS.md` and `logs/`):
 | 7 | 1044 | 4574/3125 = 1.46368 | ≈ 5.67·10⁻¹⁰ | `certs/cert_k3_N7_c146368.json` |
 | 8 | 12346 | 7319/5000 = 1.4638 | ≈ 3.12·10⁻⁸ | `certs/cert_k3_N8_c146380.json` |
 | 8 | 12346 | 29277/20000 = 1.46385 | ≈ 9.94·10⁻⁹ | `certs/cert_k3_N8_c146385.json` |
+| 8 | 12346 | 11711/8000 = 1.463875 | ≈ 4.34·10⁻¹⁰ | `certs/cert_k3_N8_c1463875.json` |
 
 > **Theorem 2.** For every `n ≥ 3`, every graph on `n` vertices with more than `n²/4` edges (indeed: with at least
-> `n²/4` edges and at least one triangle) contains a triangle `uvw` with `d(u)+d(v)+d(w) > (29277/20000)·n`.
-> Hence `1.46385 ≤ inf_{n≥3} h(n)/n = lim inf h(n)/n ≤ 385/263 = 1.4638783…`.
+> `n²/4` edges and at least one triangle) contains a triangle `uvw` with `d(u)+d(v)+d(w) > (11711/8000)·n`.
+> Hence `1.463875 ≤ inf_{n≥3} h(n)/n = lim inf h(n)/n ≤ 385/263 = 1.4638783…`.
 
-*Proof.* Theorem 1 and the 8-vertex certificate. The upper bound `385/263` is the explicit graph on 3682 vertices
+*Proof.* Theorem 1 and the last 8-vertex certificate of the table (`c = 11711/8000`, added on 10 December 2026). The upper bound `385/263` is the explicit graph on 3682 vertices
 of the corollary below, which is checked exactly in this repository. ∎
 
 The better upper bound `c* = 1.4638772269…` (Wouter CvB's optimisation of rickyc's butterfly blow-up, see
-Section 0) is cited, not re-proved here; with it the window for `lim inf h(n)/n` has width `2.7·10⁻⁵`.
+Section 0) is cited, not re-proved here; with it the window for `lim inf h(n)/n` has width `2.23·10⁻⁶`.
 
 **Corollary (an exact value).** The explicit graph of `../constructions/verify_upper_3682.py` /
 `../constructions/Erdos1033Better.lean` has
 `n = 3682` vertices, `3389282 > n²/4` edges, and all its triangles have degree sum `5390`; so `h(3682) ≤ 5390`.
-Theorem 2 gives `h(3682) > 1.46385·3682 = 5389.89…`. Therefore **`h(3682) = 5390`**. (Likewise, the `t`-fold
+Theorem 2 gives `h(3682) > 1.463875·3682 = 5389.98…`. Therefore **`h(3682) = 5390`**. (Likewise, the `t`-fold
 blow-up family of that file gives `h(3682t) ≤ 5390t`, and `h(3682t) = 5390t` as long as `(5390 − 3682c)·t < 1` for
-the certified `c`; for `c = 1.46385` this means `t ≤ 9`. Already the 7-vertex certificate gives `h(3682) = 5390`.)
+the certified `c`; for `c = 1.463875` this means `t ≤ 81`. Already the 7-vertex certificate gives `h(3682) = 5390`.)
 
-**Numerical evidence on tightness (not a theorem).** For `N = 7` the best constant of the scheme is
-`≈ 1.4637 < c*`. For `N = 8` the numerically computed margin `ε_8(c)` is still positive at `c = 1.46387 = c* − 7·10⁻⁶`
-(the largest value tried so far) and decreases roughly linearly towards `c*` (see `RESULTS.md`, sections 3 and 5): to the precision of a double precision interior point
-solver the 8-vertex relaxation is tight, i.e. it suggests `lim h(n)/n = c*`. Turning this into a proof needs a
-certificate at the algebraic number `c*` itself (degree 7): multipliers over `ℚ(c*)` with `val_{c*}(H) ≤ 0` for
-all `H` and with a fixed positive multiple of the basic term `E[1{π₀π₁π₂ triangle}(c − k)]` among the K3
-multipliers — the proof of Theorem 1 then gives `T(G) = 0` for every `c < c*`, hence a triangle with degree sum
-`≥ c*·n` in every graph with `4e ≥ n²` and a triangle. No such exact certificate has been computed here.
+**How close the scheme gets to `c*` (not a theorem; rewritten on 10 December 2026).** For `N = 7` the best
+constant of the scheme is `≈ 1.4637 < c*`. For `N = 8` the last exact certificate has `c = 1.463875 = c* − 2.23·10⁻⁶`.
+An earlier version of this paragraph said that the 8-vertex relaxation looked tight and proposed to prove
+`lim h(n)/n = c*` by a certificate over `ℚ(c*)` with `val_{c*}(H) ≤ 0` for all `H` and a positive multiple of the
+basic term `E[1{π₀π₁π₂ triangle}(c − k)]`. **No such certificate exists, for any `N`**: the butterfly graphon is
+not the only extremal one, and averaging over a suitable other extremal graphon forces every certificate at `c*`
+to satisfy `val_{c*}(H) = 0` for all `H` with all triangle-flag multipliers equal to `0`. The short argument, and
+a double precision computation suggesting that on 8 vertices not even such an identity exists (so that the best
+constant of the 8-vertex scheme would be strictly below `c*`), are in `RESULTS.md`, section 6. That section has
+not been seen by the referee instance.
 
 ## Appendix A. Eriksson's stability lemma, with a proof in prose
 

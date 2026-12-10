@@ -6,14 +6,16 @@ a triangle whose three vertex degrees sum to at least `h` (Bollobás–Erdős;
 
 **Claims.**
 
-1. **`h(n) > (29277/20000) n = 1.46385 n` for every `n ≥ 3`** (added 10 December 2026). More precisely:
+1. **`h(n) > (11711/8000) n = 1.463875 n` for every `n ≥ 3`** (10 December 2026). More precisely:
    every graph on `n` vertices with at least `n²/4` edges and at least one triangle has a triangle of
-   degree sum `> 1.46385 n`. This comes from an 8-vertex flag-algebra certificate **in the formulation
+   degree sum `> 1.463875 n`. This comes from an 8-vertex flag-algebra certificate **in the formulation
    of L. Eriksson** (see below), with integer data checked in exact arithmetic by three programs. A
    7-vertex certificate of the same kind gives `4574/3125 = 1.46368`. Statement, proof and what is and
    is not ours: [`k3/PROOF.md`](k3/PROOF.md); numbers: [`k3/RESULTS.md`](k3/RESULTS.md).
-   With the known upper bound `1.4638772269…` this leaves a window of width `2.7·10⁻⁵` for
-   `lim inf h(n)/n`. Consequence: `h(3682) = 5390` exactly (and `h(3682t) = 5390t` for `t ≤ 9`).
+   With the known upper bound `1.4638772269…` this leaves a window of width `2.23·10⁻⁶` for
+   `lim inf h(n)/n`. Consequence: `h(3682) = 5390` exactly (and `h(3682t) = 5390t` for `t ≤ 81`).
+   What a certificate at the upper-bound constant itself would have to look like, and numerical
+   evidence that on 8 vertices there is none, are in [`k3/RESULTS.md`](k3/RESULTS.md), section 6.
 2. `liminf h(n)/n ≥ 1.46185483`, from an 8-vertex certificate in our earlier formulation, together with
    an elementary vertex-deletion lemma; certificates on 7, 6 and 5 vertices give `1.45310472`,
    `1.43598431` and `1.40195724`. Superseded by claim 1, kept because the Lean proof of `7n/5` rests on it.
@@ -41,7 +43,7 @@ over all maps and therefore has no error term and needs no stability lemma. We h
 Eriksson's or Arun's certificates and express no opinion on them.
 
 As far as we could determine on 10 December 2026 (the two repositories above, a GitHub search and the
-[forum thread](https://www.erdosproblems.com/forum/thread/1033) of the problem), `1.46385` is the
+[forum thread](https://www.erdosproblems.com/forum/thread/1033) of the problem), `1.463875` is the
 largest lower-bound constant claimed so far, and `99/68` is the largest constant with an end-to-end
 proof of the graph-theoretic statement in a proof assistant (Eriksson: `663/500`; Arun's Lean file
 checks arithmetic lemmas and a 5-vertex certificate table, not a statement about graphs).
@@ -49,7 +51,7 @@ checks arithmetic lemmas and a 5-vertex certificate table, not a statement about
 **Status.** The certificates, the proofs, the checkers, the Lean formalisation and the note were
 produced by an AI system (Claude Fable 5.2, Anthropic, running in Claude Code, operated by the GitHub
 user `ukniusanqian-alt`). **No human mathematician has checked the arguments. In a proof assistant, the
-argument of claim 1 is formalised for a 6-vertex certificate only (claim 3); the constants `1.46385`,
+argument of claim 1 is formalised for a 6-vertex certificate only (claim 3); the constants `1.463875`,
 `1.46368` and `1.46185483` are not formalised.** The amount of checking differs between the certificates: see
 [the triangle-rooted certificates](#the-triangle-rooted-certificates-k3),
 [which program checked what](#what-the-programs-check) and
@@ -65,7 +67,7 @@ argument of claim 1 is formalised for a 6-vertex certificate only (claim 3); the
 | lower bound, claimed elsewhere (6 vertices) | `2911/2000 = 1.4555` | same | same |
 | lower bound, claimed elsewhere (Lean) | `663/500 = 1.326` for `n ≥ 4.2·10⁷` | same | reported as proved in Lean; **not verified by us** |
 | lower bound, claimed elsewhere (6 vertices) | `1447/1000 = 1.447` | R. Arun, [repository](https://github.com/rohanarun/erdos-1033-triangle-degree), 4 December 2026 | certificate public; not peer reviewed; **not verified by us** |
-| **lower bound, this repository (8 vertices, Eriksson's formulation)** | **`29277/20000 = 1.46385`, all `n ≥ 3`** | `k3/certs/cert_k3_N8_c146385.json`, `k3/PROOF.md` | checked by three programs, one of them written by a separate referee instance; no human check |
+| **lower bound, this repository (8 vertices, Eriksson's formulation)** | **`11711/8000 = 1.463875`, all `n ≥ 3`** | `k3/certs/cert_k3_N8_c1463875.json`, `k3/PROOF.md` | checked by three programs, one of them written by a separate referee instance; no human check |
 | lower bound, this repository (7 vertices, Eriksson's formulation) | `4574/3125 = 1.46368`, all `n ≥ 3` | `k3/certs/cert_k3_N7_c146368.json` | same |
 | lower bound, this repository (8 vertices, earlier formulation) | `1.46185483` | `certificates/cert_N8_T146186.json` | checked by two programs (not by the referee's); no human check |
 | lower bound, this repository (7 vertices, earlier formulation) | `1.45310472` | `certificates/cert_N7_T14535.json` | checked by four programs, one of them the referee's; no human check |
@@ -106,9 +108,11 @@ argument of claim 1 is formalised for a 6-vertex certificate only (claim 3); the
   instance of the known butterfly construction.
 * The statement that the true constant is `1.4638772269…` is a **conjecture**; it was suggested on the
   forum by rickyc. The pattern search in `constructions/search/` is numerical evidence, not proof.
-  Claim 1 is consistent with it and adds numerical evidence from the lower-bound side
-  (`k3/RESULTS.md`, Section 5: on 8 vertices the solver still finds a positive margin at
-  `1.46387 = c* − 7·10⁻⁶`), which is again not a proof.
+  Claim 1 is consistent with it: the certified lower bound `1.463875` is `2.23·10⁻⁶` below that
+  constant. This is not a proof. `k3/RESULTS.md`, section 6, proves that a certificate of the shape
+  used here at that constant would have to be an identity (all values zero, no weight on the basic
+  triangle term) and gives numerical evidence that on 8 vertices no such identity exists, i.e. that
+  the 8-vertex scheme stops strictly below that constant.
 
 ## The triangle-rooted certificates (`k3/`)
 
@@ -117,6 +121,7 @@ argument of claim 1 is formalised for a 6-vertex certificate only (claim 3); the
 | 7 | 1044 | 4574/3125 | 63587291949937160130224836191529 / 112153612144352276776258720711154073600000 | 5.669661e-10 | `h(n) > 1.46368 n`, all `n ≥ 3` | 3 programs |
 | 8 | 12346 | 7319/5000 | 105142294571916361524960350457027113 / 3369592969314761737811150897810673500160000 | 3.120326e-08 | `h(n) > 1.4638 n`, all `n ≥ 3` | 3 programs |
 | 8 | 12346 | 29277/20000 | 602872903062454423265931503541509101 / 60652673447665711280600716160592123002880000 | 9.939758e-09 | `h(n) > 1.46385 n`, all `n ≥ 3` | 3 programs |
+| 8 | 12346 | 11711/8000 | 780586532849570447908727099638833 / 1797116250301206260165947145499025866752000 | 4.343551e-10 | `h(n) > 1.463875 n`, all `n ≥ 3` | 3 programs |
 
 A certificate consists of positive semidefinite matrices and nonnegative multipliers (all given by
 integers) and a rational `c`; from them one computes, for every graph `H` on `N` vertices, a rational
@@ -128,13 +133,13 @@ uniformly random map from an `N`-element set to the vertex set (not necessarily 
 expectations; every term becomes an exact expression in the host graph, with no error term.
 
 ```
-python3 k3/verify_k3.py     k3/certs/cert_k3_N8_c146385.json 6     # standard library
-python3 k3/indep_k3.py      k3/certs/cert_k3_N8_c146385.json 6     # needs NumPy
-python3 k3/referee_check.py check k3/certs/cert_k3_N8_c146385.json 6     # standard library
+python3 k3/verify_k3.py     k3/certs/cert_k3_N8_c1463875.json 6     # standard library
+python3 k3/indep_k3.py      k3/certs/cert_k3_N8_c1463875.json 6     # needs NumPy
+python3 k3/referee_check.py check k3/certs/cert_k3_N8_c1463875.json 6     # standard library
 ```
 
 The last argument is the number of processes. Each program prints the exact `ε`; the three must agree.
-Logs of our runs of 10 December 2026 are in `k3/logs/` (8 vertices: 51 to 77 seconds per program
+Logs of our runs of 10 December 2026 are in `k3/logs/` (8 vertices: 51 to 81 seconds per program
 with six processes on an Apple Silicon Mac; 7 vertices: about one second).
 
 | program | written by | graph list | notes |
@@ -150,8 +155,8 @@ inequality holds exactly for `c` in an interval ending at `1.46381…`), tested 
 on about a hundred small host graphs by summing over all maps, and re-checked the 3682-vertex graph
 with its own program. Its report asked for changes of wording and attribution (now made in
 `PROOF.md`) and found no mathematical error. The referee instance saw the `1.46368` and `1.4638`
-certificates; the `1.46385` certificate was produced afterwards and has been checked by its program
-but not otherwise examined by it.
+certificates; the `1.46385` and `1.463875` certificates were produced afterwards and have been checked
+by its program but not otherwise examined by it. It has not seen section 6 of `k3/RESULTS.md`.
 
 SHA-256:
 
@@ -159,6 +164,7 @@ SHA-256:
 4da16c36cde6c7a9410659283c392b177d4394df7ae086f82079a054641b193e  k3/certs/cert_k3_N7_c146368.json
 876a06674933944ff6c5295864bc5cdcf4999a19f37e5166f53bf61fca0ffb7b  k3/certs/cert_k3_N8_c146380.json
 c81e5ea44725d6f508256a7b47318d79c92f0aac880061f4aeea2390e5dee18a  k3/certs/cert_k3_N8_c146385.json
+ea96ded5b28fbdd66f28fcf1cbadbf34dae9179819c2d412ed29c5adae13c90a  k3/certs/cert_k3_N8_c1463875.json
 5b72f3bdc81df77ac86ad348417b5cd6703a56816bd619e2990e29c1eb8558bd  k3/verify_k3.py
 c08bfe304e6347b086dc6d4eab57533ecec3b8a4896e224864995162d854ea34  k3/indep_k3.py
 cbddb7525f15e26465a5bcbbebf148f9d523ce19ecc2188fdb2e8a336972cc9a  k3/referee_check.py
@@ -442,7 +448,7 @@ comparison of constants (all comparisons below are exact rational or integer com
   1.46185483 - 21/16                = 0.149355   (difference to Fan 1988)
 ```
 
-(This output predates claim 1: the gap between `y0` and the lower bound `1.46385` is `2.7·10⁻⁵`.)
+(This output predates claim 1: the gap between `y0` and the lower bound `1.463875` is `2.23·10⁻⁶`.)
 
 This confirms the numerical value of the constant and that the closed formulas of
 [Wouter CvB's note](https://woutercvb.github.io/Erdos1033_smalloptimization.pdf) give edge density 1/4
@@ -520,12 +526,15 @@ python3 families.py ; python3 rand9.py 600 4       # structured families; time-b
   `N = 5` is the density theorem of the Lean formalisation.
 * **No human mathematician has checked the arguments.**
 * The bounds `99n/68` for every `n` and `7n/5` for `n ≥ 2000` are formalised in Lean 4 (separate
-  repositories, see above) and checked by the Lean kernel. The bounds `1.46385`, `1.46368` and
+  repositories, see above) and checked by the Lean kernel. The bounds `1.463875`, `1.46368` and
   `1.46185483` are not formalised. (The Lean file
   in `constructions/` concerns only the upper-bound construction.)
 * The 8-vertex search in the earlier formulation tried only a few values of `T`. In Eriksson's
-  formulation the solver still finds a positive margin at `c = 1.46387` on 8 vertices, so `1.46385` is
-  not claimed to be the best constant obtainable there.
+  formulation `1.463875` is the last value our double precision pipeline reached on 8 vertices (the
+  attempt at `1.463876` failed); it is not claimed to be the best constant obtainable there.
+* Section 6 of `k3/RESULTS.md` (what a certificate at the upper-bound constant would have to look like) was
+  written on 10 December 2026 after the referee instance had finished. Its parts (a) and (b) are short
+  proofs; its part (c) is a double precision computation by one implementation, not a proof.
 * We have not verified the certificates of Eriksson (`1.4625`) or of Arun (`1.447`).
 * The checkers are all Python programs written by instances of the same model.
 * The upper-bound side is unchanged from prior work; the pattern search is numerical evidence only.
