@@ -1,0 +1,10 @@
+indep_k3: N = 7, c = 4574/3125, 1044 graphs; blocks: 39 sos, 8 k3sos, 5 k2sos
+graph list: 1044 pairwise non-isomorphic graphs, orbit sizes add up to 2^21 -> complete
+triangle-free graphs: all values <= 0 (4 exactly 0)
+eps = 63587291949937160130224836191529/112153612144352276776258720711154073600000
+    ~ 5.669661e-10
+eps stored in the certificate file EQUALS the recomputed value
+INDEPENDENT CHECK PASSED: c = 4574/3125 = 1.46368000
+real 0.52
+user 1.79
+sys 0.07

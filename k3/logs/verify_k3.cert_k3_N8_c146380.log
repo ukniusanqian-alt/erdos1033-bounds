@@ -1,0 +1,10 @@
+verify_k3: N = 8, c = 7319/5000, 12346 graphs; blocks: 170 sos, 58 k3sos, 14 k2sos; 13192 K3-flag multipliers, 156 K2 multipliers
+graph list: 12346 pairwise non-isomorphic graphs whose orbit sizes add up to 2^28: complete
+triangle-free graphs: all values <= 0 (5 of them exactly 0)
+eps = min over graphs with a triangle of -val(H)/t(H) = 105142294571916361524960350457027113/3369592969314761737811150897810673500160000
+    ~ 3.120326e-08
+CERTIFIED (Theorem 1 of PROOF.md): every graph on n vertices with 4e >= n^2 and at least one triangle has a
+   triangle with degree sum > c n,  c = 7319/5000 = 1.46380000;   hence h(n) > c n for all n >= 3.
+real 76.24
+user 368.51
+sys 6.30

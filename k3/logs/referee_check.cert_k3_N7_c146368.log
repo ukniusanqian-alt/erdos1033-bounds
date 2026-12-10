@@ -1,0 +1,12 @@
+own enumeration: 1044 graphs on 7 vertices up to isomorphism; orbit sizes add up to 2^21  (0.1s)
+graph list of the file: 1044 entries, 0 duplicates up to isomorphism, EQUALS my own list
+prepared: N=7 c=4574/3125; 39 sos, 8 k3sos, 5 k2sos blocks; 816 K3-flags; 34 K2-linear graphs  (0.1s)
+evaluated val_c on 1044 graphs in 0.9s
+triangle-free graphs: 107, max val = 0, exactly zero: 4, violations: 0
+eps = min over graphs with a triangle of -val*C(N,3)/T = 63587291949937160130224836191529/112153612144352276776258720711154073600000
+    ~ 5.669661e-10   attained at code 1982464  adj [0, 0, 64, 64, 96, 80, 60]
+eps stored in the file: 63587291949937160130224836191529/112153612144352276776258720711154073600000 -> EQUAL
+RESULT: (*) HOLDS for c = 4574/3125  (total 1.2s)
+real 1.20
+user 5.58
+sys 0.12
