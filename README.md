@@ -21,10 +21,12 @@ a triangle whose three vertex degrees sum to at least `h` (Bollobás–Erdős;
    `1.43598431` and `1.40195724`. Superseded by claim 1, kept because the Lean proof of `7n/5` rests on it.
    The full argument is in [`note/erdos1033.pdf`](note/erdos1033.pdf) (source: `note/erdos1033.tex`);
    the note predates claim 1 and does not contain it.
-3. **`h(n) > (4574/3125) n = 1.46368 n` for every `n`**, proved in Lean 4 / Mathlib in a separate
+3. **`h(n) > (4574/3125) n = 1.46368 n` for every `n ≥ 3`**, proved in Lean 4 / Mathlib in a separate
    repository, [ukniusanqian-alt/erdos1033-k3-lean](https://github.com/ukniusanqian-alt/erdos1033-k3-lean)
    (commit `89f15b51bb839f45e5e571d3325b32c6339ef93b`, 10 December 2026): the argument of claim 1
-   for a 7-vertex certificate, with the certificate inequality checked by the Lean kernel. The same
+   for a 7-vertex certificate, with the certificate inequality checked by the Lean kernel. The Lean
+   statement is the implication about graphs and has no hypothesis on `n` (for `n ≤ 2` no graph has
+   more than `n²/4` edges, so `h(n)` is not defined there). The same
    repository contains independent Lean proofs with `99/68 = 1.4558…` (6 vertices) and `143/100`
    (5 vertices).
    An earlier Lean proof gives `h(n) ≥ (7/5) n` for every `n ≥ 2000`
@@ -75,7 +77,7 @@ constants `1.463875` (8 vertices) and `1.46185483` are not formalised.** The amo
 | lower bound, this repository (7 vertices, earlier formulation) | `1.45310472` | `certificates/cert_N7_T14535.json` | checked by four programs, one of them the referee's; no human check |
 | lower bound, this repository (6 vertices) | `1.43598431` | `certificates/cert_N6_T14372.json` | same |
 | lower bound, this repository (5 vertices) | `1.40195724` | `certificates/cert_N5_T14060.json` | same |
-| **lower bound, formal proof (7 vertices, Eriksson's formulation)** | **`4574/3125 = 1.46368`, all `n`** | [erdos1033-k3-lean](https://github.com/ukniusanqian-alt/erdos1033-k3-lean) | checked by the Lean kernel (axioms `propext`, `Classical.choice`, `Quot.sound`); the `99/68` statements of the same repository (6 vertices) are registered as [PALOMAR-2026-12-11-000012](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000012); the `4574/3125` statements were submitted as version 2 of that entry on 11 December 2026 and are not yet registered |
+| **lower bound, formal proof (7 vertices, Eriksson's formulation)** | **`4574/3125 = 1.46368`, all `n ≥ 3`** | [erdos1033-k3-lean](https://github.com/ukniusanqian-alt/erdos1033-k3-lean) | checked by the Lean kernel (axioms `propext`, `Classical.choice`, `Quot.sound`); the `99/68` statements of the same repository (6 vertices) are registered as [PALOMAR-2026-12-11-000012](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000012); the `4574/3125` statements were submitted as version 2 of that entry on 11 December 2026 and are not yet registered |
 | lower bound, formal proof (earlier formulation) | `7/5` for `n ≥ 2000` | [erdos1033-lower-lean](https://github.com/ukniusanqian-alt/erdos1033-lower-lean) | checked by the Lean kernel; registered as [PALOMAR-2026-12-04-000048](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000048); statement submitted to Formal Conjectures ([PR 9250](https://github.com/google-deepmind/formal-conjectures/pull/9250), merged 9 December 2026) |
 | upper bound, explicit instance checked here | `385/263 = 1.4638783…` (for `n = 3682t`) | `constructions/` | integer check and Lean |
 | upper bound, prior work | `1.4638772269…` | butterfly blow-up: forum user rickyc with GPT-5.5 Pro (27 June 2026), optimised by Wouter CvB (27 July 2026) | proof sketch |
@@ -99,7 +101,7 @@ constants `1.463875` (8 vertices) and `1.46185483` are not formalised.** The amo
   there is suspended).
 * **What this repository offers** is (i) for claim 1, exact certificates on 7 and 8 vertices in
   Eriksson's formulation with a short self-contained proof that such a certificate implies the bound
-  for every `n`, and a Lean proof of it for a 6-vertex certificate; (ii) for claim 2 and the bound
+  for every `n ≥ 3`, and a Lean proof of it for certificates on 5, 6 and 7 vertices; (ii) for claim 2 and the bound
   `7n/5`, an independent argument written out in full (a density
   theorem for all graphs whose triangles have small degree sum, plus a deletion lemma), certificates
   that several programs check exactly, and the source of the formally proved bound `7n/5`. The work
@@ -532,7 +534,7 @@ python3 families.py ; python3 rand9.py 600 4       # structured families; time-b
   exact form (Proposition 3.3) was written later and was not read by the referee instance; its case
   `N = 5` is the density theorem of the Lean formalisation.
 * **No human mathematician has checked the arguments.**
-* The bounds `4574n/3125` for every `n` (and, independently, `99n/68` and `143n/100`) and `7n/5` for
+* The bounds `4574n/3125` for every `n ≥ 3` (and, independently, `99n/68` and `143n/100`) and `7n/5` for
   `n ≥ 2000` are formalised in Lean 4 (separate repositories, see above) and checked by the Lean
   kernel. The bounds `1.463875` and `1.46185483` are not formalised. (The Lean file
   in `constructions/` concerns only the upper-bound construction.)
