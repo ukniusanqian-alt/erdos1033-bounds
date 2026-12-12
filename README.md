@@ -13,7 +13,8 @@ a triangle whose three vertex degrees sum to at least `h` (Bollobás–Erdős;
    7-vertex certificate of the same kind gives `4574/3125 = 1.46368`. Statement, proof and what is and
    is not ours: [`k3/PROOF.md`](k3/PROOF.md); numbers: [`k3/RESULTS.md`](k3/RESULTS.md).
    With the known upper bound `1.4638772269…` this leaves a window of width `2.23·10⁻⁶` for
-   `lim inf h(n)/n`. Consequence: `h(3682) = 5390` exactly (and `h(3682t) = 5390t` for `t ≤ 81`).
+   `lim inf h(n)/n`. Consequence: `h(3682) = 5390` exactly (and `h(3682t) = 5390t` for `t ≤ 81`);
+   the case `h(3682) = 5390` is also proved in Lean, see claim 3.
    What a certificate at the upper-bound constant itself would have to look like, and numerical
    evidence that on 8 vertices there is none, are in [`k3/RESULTS.md`](k3/RESULTS.md), section 6.
 2. `liminf h(n)/n ≥ 1.46185483`, from an 8-vertex certificate in our earlier formulation, together with
@@ -28,7 +29,9 @@ a triangle whose three vertex degrees sum to at least `h` (Bollobás–Erdős;
    statement is the implication about graphs and has no hypothesis on `n` (for `n ≤ 2` no graph has
    more than `n²/4` edges, so `h(n)` is not defined there). The same
    repository contains independent Lean proofs with `99/68 = 1.4558…` (6 vertices) and `143/100`
-   (5 vertices).
+   (5 vertices). Since 12 December 2026 (commit `342e35ca5ffd6d5c2a92985eca8f077caa6f3c1b`) it also
+   contains the explicit graph family of `constructions/` (`h(3682k) ≤ 5390k` for every `k ≥ 1`)
+   and, from it and the lower bound, the exact value **`h(3682) = 5390`** as a Lean theorem.
    An earlier Lean proof gives `h(n) ≥ (7/5) n` for every `n ≥ 2000`
    ([ukniusanqian-alt/erdos1033-lower-lean](https://github.com/ukniusanqian-alt/erdos1033-lower-lean),
    commit `abba900d9e1e45e0423faaaca823772704543bd2`), from the 5-vertex certificate of claim 2.
@@ -79,7 +82,8 @@ constants `1.463875` (8 vertices) and `1.46185483` are not formalised.** The amo
 | lower bound, this repository (5 vertices) | `1.40195724` | `certificates/cert_N5_T14060.json` | same |
 | **lower bound, formal proof (7 vertices, Eriksson's formulation)** | **`4574/3125 = 1.46368`, all `n ≥ 3`** | [erdos1033-k3-lean](https://github.com/ukniusanqian-alt/erdos1033-k3-lean) | checked by the Lean kernel (axioms `propext`, `Classical.choice`, `Quot.sound`); the `99/68` statements of the same repository (6 vertices) are registered as [PALOMAR-2026-12-11-000012](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000012); the `4574/3125` statements were submitted as version 2 of that entry on 11 December 2026 and are not yet registered |
 | lower bound, formal proof (earlier formulation) | `7/5` for `n ≥ 2000` | [erdos1033-lower-lean](https://github.com/ukniusanqian-alt/erdos1033-lower-lean) | checked by the Lean kernel; registered as [PALOMAR-2026-12-04-000048](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000048); statement submitted to Formal Conjectures ([PR 9250](https://github.com/google-deepmind/formal-conjectures/pull/9250), merged 9 December 2026) |
-| upper bound, explicit instance checked here | `385/263 = 1.4638783…` (for `n = 3682t`) | `constructions/` | integer check and Lean |
+| upper bound, explicit instance checked here | `385/263 = 1.4638783…` (for `n = 3682t`) | `constructions/`; also `upper_385_263` in [erdos1033-k3-lean](https://github.com/ukniusanqian-alt/erdos1033-k3-lean) | integer check and Lean |
+| exact value, formal proof | `h(3682) = 5390` | `exact_3682` in [erdos1033-k3-lean](https://github.com/ukniusanqian-alt/erdos1033-k3-lean) (commit `342e35c`) | checked by the Lean kernel (same three axioms); not yet registered |
 | upper bound, prior work | `1.4638772269…` | butterfly blow-up: forum user rickyc with GPT-5.5 Pro (27 June 2026), optimised by Wouter CvB (27 July 2026) | proof sketch |
 | older upper bound | `2(√3 − 1) = 1.4641016…` | Erdős–Laskar 1985 | published |
 
@@ -220,6 +224,25 @@ with `99/68` from a 6-vertex certificate (`lower_99_68`) and with `143/100` from
 certificate. We rebuilt the project from a clean state (about two minutes for the files of the
 repository) and confirmed the axiom list `propext`, `Classical.choice`, `Quot.sound` on
 10 December 2026. The 8-vertex certificates of claim 1 are not formalised.
+
+On 12 December 2026 two statements were added to that repository (commit
+`342e35ca5ffd6d5c2a92985eca8f077caa6f3c1b`; rebuilt from a clean state, same axiom list):
+
+```lean
+theorem Erdos1033.erdos_1033.variants.upper_385_263 (k : ℕ) (hk : 0 < k) :
+    ∃ G : SimpleGraph (Fin (3682 * k)), (3682 * k) ^ 2 < 4 * G.edgeFinset.card ∧
+      ∀ t, G.IsNClique 3 t → ∑ v ∈ t, G.degree v ≤ 5390 * k
+
+theorem Erdos1033.erdos_1033.variants.exact_3682 :
+    IsGreatest {h : ℕ | ∀ (G : SimpleGraph (Fin 3682)) [DecidableRel G.Adj],
+      3682 ^ 2 < 4 * G.edgeFinset.card → ∃ t, G.IsNClique 3 t ∧ h ≤ ∑ v ∈ t, G.degree v} 5390
+```
+
+The first is `butterfly_family` of `constructions/Erdos1033Better.lean` (stated with classical
+decidability). The second is the corollary of Section 7 of `k3/PROOF.md` for `t = 1`, derived in
+Lean from the 7-vertex bound: `(4574/3125)·3682 = 5389.26…`, so a triangle of degree sum more than
+that has degree sum at least `5390`. It is one exact value; it does not determine the optimal
+constant.
 
 ## The earlier formal proof of `7n/5`
 
